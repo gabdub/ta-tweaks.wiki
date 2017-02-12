@@ -57,3 +57,9 @@ __Some examples using tabs and themes:__
 **mixed horizontal & vertical**
 
 ![mixed horizontal & vertical](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/tab-win5.png "mixed horizontal & vertical")
+
+
+see:
+* [tatoolbar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar)
+* [configuration panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---configuration-panel)
+* [status bar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---status-bar)
