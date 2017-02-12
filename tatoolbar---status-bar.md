@@ -12,3 +12,9 @@ __Features:__
 **status-bar with buttons**
 
 ![status bar with buttons](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/tab-win10.png "status bar with buttons")
+
+
+see:
+* [tatoolbar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar)
+* [configuration panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---configuration-panel)
+* [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)
