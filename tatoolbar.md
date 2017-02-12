@@ -168,3 +168,9 @@ __Some examples:__
 **Dual row toolbar**
 
 ![dual row toolbar](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/horizontalx2.png "Horizontal toolbar, two rows")
+
+
+see:
+* [configuration panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---configuration-panel)
+* [status bar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---status-bar)
+* [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)
