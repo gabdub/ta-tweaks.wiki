@@ -85,3 +85,9 @@ Color properties are saved in **~/.textadept/themes/colors.lua** and can be load
 dofile(_USERHOME..'/themes/colors.lua')
 ```
 (see ~/.textadept/themes/ggg.lua)
+
+
+see:
+* [tatoolbar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar)
+* [status bar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---status-bar)
+* [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)
