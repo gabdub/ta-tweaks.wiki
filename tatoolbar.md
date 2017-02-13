@@ -52,7 +52,6 @@ __buttons__
   (-1=transparent, -2=color-picker, -3=chosen color, -4=chosen-red, -5=chosen-green, -6=chosen-blue)
 * toolbar._setbackcolor("GROUP"/"TOOLBAR",color,[keep-background-img],[onlyinthistoolbar])_ sets/changes a group's or toolbar's background color (-1=transparent)
 * toolbar._setbackcolor("CPICKER",color)_ selects a color in the color picker control
-* toolbar._getpickcolor()_ gets the selected color in the color picker control
 * toolbar._settooltip(button-name,tooltip,[onlyinthistoolbar])_ changes a button's tooltip
 * toolbar._settext(button-name,text,[tooltip],[onlyinthistoolbar])_ changes a text button's text (and tooltip)
 * toolbar._textfont(fontsize,fontyoffset,NORMcol,GRAYcol)_ changes the default text buttons font size and colors in the current edited toolbar
@@ -69,6 +68,26 @@ __tabs__
 * toolbar._tabwidth(num,W,minwidth,maxwidth)_ sets tab _num_ width option: W=0:use text width, >0:fix width, <0:porcent; 0 or minimum; 0 or maximum
 * toolbar._tabwidth(num,text)_ sets tab _num_ width using the given text
 * toolbar._gototab(pos)_ generates a click in tab _pos_: -1=prev, 1=next, 0=first, 2=last
+
+__get__
+
+* toolbar._getpickcolor()_ returns the selected color in the color picker control (integer in 0xRRGGBB format)
+* toolbar._getversion()_ returns the ta-toolbar version (string) format = "1.0.2 (17 jan 2017)"
+
+__popup__
+
+* toolbar._popup(ntoolbar, show, x, y, width, height)_ shows/hides a popup toolbar in x,y position (default 100,100)
+  using a fixed size or adjusted to the controls inside (width=0, height=0) (ntoolbar=4)
+* toolbar._popup(ntoolbar, show, button-name, button-corner, width, height)_ shows/hides a popup toolbar relative to
+  _button-name_ position (_button-corner_=xpos+ypos*8, xpos:0..4=left-right, ypos:0..4=top-bottom) using a
+  fixed size or adjusted to the controls inside (width=0, height=0) (ntoolbar=4)
+
+__menuitem__
+
+* toolbar._menustatus(menu_id, status)_ changes a menu item _status_: 0=enabled, 1=checked, 2=unchecked, 3=radio-checked, 4=radio-unchecked, +8=disabled, (+16=radio is group-first)
+* _NOTE_: menuitems are created using __ui.menu()__ and set using __ui.menubar__, __ui.context_menu__ and __ui.tab_context_menu__.
+  The same ID can be used in several menuitems at the same time. The first letter of a menuitem allows to sets
+  it's type: TAB (__\t__) = check item, BACKSP (__\b__) = first radio item of a radio group, NEWLINE (__\n__) = radio item of the same radio group.
 
 Instead of calling some of this functions directly, is better to use theming and __requiere('toolbar')__
 (see some examples below)
