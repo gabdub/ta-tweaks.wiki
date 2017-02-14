@@ -89,7 +89,7 @@ __menuitem__
   The same ID can be used in several menuitems at the same time. The first letter of a menuitem allows to sets
   it's type: TAB (__\t__) = check item, BACKSP (__\b__) = first radio item of a radio group, NEWLINE (__\n__) = radio item of the same radio group.
 
-Instead of calling some of this functions directly, is better to use theming and __requiere('toolbar')__
+Instead of calling some of this functions directly, it's better to use theming and __requiere('toolbar')__
 (see some examples below)
 
 __Usage:__
