@@ -8,10 +8,10 @@ Textadept is a fast, minimalist, and remarkably extensible cross-platform text e
 
 # Module list:
 
-* [ctrl_tab_mru](https://github.com/gabdub/ta-tweaks/wiki/ctrl_tab_mru-module) Implements a more standard way to handle CTRL+TAB and CTRL+SHIFT+TAB
-* [goto_nearest](https://github.com/gabdub/ta-tweaks/wiki/goto_nearest-module) Quick search of the selected text. All the buffers use the same 'last searched text' and search options (based on Ultra-Edit editor's F3)
-* [quicktype](https://github.com/gabdub/ta-tweaks/wiki/quicktype-module) Types some C snippets that I frequently use + Multiline typer + Goto previous/next lua function/C-block begin/end
-* [project](https://github.com/gabdub/ta-tweaks/wiki/project-module) Allows to group files in projects. One view is used to show the project files as a vertical list. Allow to search into project files (the results are shown in another view).
+* [ctrl_tab_mru](https://github.com/gabdub/ta-tweaks/wiki/ctrl_tab_mru-module) module implements a more standard way to handle CTRL+TAB and CTRL+SHIFT+TAB
+* [goto_nearest](https://github.com/gabdub/ta-tweaks/wiki/goto_nearest-module) module allows quick search of the selected text. All the buffers use the same 'last searched text' and search options (based on Ultra-Edit editor's F3)
+* [quicktype](https://github.com/gabdub/ta-tweaks/wiki/quicktype-module) module types some C snippets that I frequently use + Multiline typer + Goto previous/next lua function/C-block begin/end
+* [project](https://github.com/gabdub/ta-tweaks/wiki/project-module) module allows to group files in projects. One view is used to show the project files as a vertical list. It allows to search into project files (the results are shown in another view).
   CTAG file search. RUN commands from the project. ![file search](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/ta_search.png "Search text in Project files")
 
 ***
