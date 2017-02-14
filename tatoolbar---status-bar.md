@@ -1,9 +1,9 @@
 __Features:__
 
-* Use the same theme as the toolbar
-* First field (ui.statusbartext) with tooltip support to allow read texts partially shown
-* Click over a field to: goto line, goto line+column, select lexer from a list, open configuration panel to
-  select EOL mode and indentation and select the current encoding from a list
+* It uses the same theme as the toolbar
+* The first field (ui.statusbartext) allows to read texts partially shown using tooltips
+* Click over a field to: goto a line, goto a line+column, select a lexer from a list, open the configuration
+  panel to select a new EOL mode, indentation or select the current encoding from a list
 
 **default status-bar**
 
@@ -14,7 +14,7 @@ __Features:__
 ![status bar with buttons](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/tab-win10.png "status bar with buttons")
 
 
-see:
+see also:
 * [tatoolbar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar)
 * [configuration panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---configuration-panel)
 * [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)

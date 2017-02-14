@@ -94,8 +94,9 @@ Instead of calling some of this functions directly, is better to use theming and
 
 __Usage:__
 
-* copy src/tatoolbar.c and src/tatoolbar.h into Textadept/src folder
-* edit the current Textadept/src/textadept.c file, adding the lines shown in src/textadept.c that contains "USE_TA_TOOLBAR"
+* copy tatoolbar/src (ta_toolbar.c, ta_toolbar.h, ta_glue.c and Makefile) into Textadept/src folder
+* edit the current Textadept/src/textadept.c file, adding the lines shown in src/textadept.c that contains the
+  text "USE_TA_TOOLBAR" (I try to keep textadept.c up to date, so you can just overwrite it when compiling the last version)
 * optionaly copy the lines that contains "UNUSED()" to supress some warnings when compiling on Win32
 * Compile Textadept: https://foicica.com/textadept/manual.html#Compiling
 * copy themes files in user's textadept folder (~/.textadept/toolbar) or choose some icons from (toolbar/icons)
@@ -189,7 +190,7 @@ __Some examples:__
 ![dual row toolbar](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/horizontalx2.png "Horizontal toolbar, two rows")
 
 
-see:
+see also:
 * [configuration panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---configuration-panel)
 * [status bar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---status-bar)
 * [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)

@@ -6,7 +6,7 @@ The configuration panel allows you to configure options in groups organized in t
 
 The configuration settings are kept in __~/.textadept/toolbar_config__.
 
-The user can add more panels and choose which options to save (comments are added automatically). For example:
+You can add more panels and choose which options to save (comments are added automatically). For example:
 ```
 ;===[ Toolbar ]===
 ;THEME
@@ -84,10 +84,10 @@ Color properties are saved in **~/.textadept/themes/colors.lua** and can be load
 --COLORS--
 dofile(_USERHOME..'/themes/colors.lua')
 ```
-(see ~/.textadept/themes/ggg.lua)
+(check file: ~/.textadept/themes/ggg.lua)
 
 
-see:
+see also:
 * [tatoolbar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar)
 * [status bar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---status-bar)
 * [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)
