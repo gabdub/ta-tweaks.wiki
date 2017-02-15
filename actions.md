@@ -14,7 +14,7 @@ Copy _modules/textadept_ folder into __~/.textadept/modules__.
 Some usage examples:
 
 
-__add toolbar buttons__
+__add toolbar buttons using actions__
 ```lua
 toolbar.addaction("prev_position")
 toolbar.addaction("next_position")
@@ -22,17 +22,23 @@ toolbar.addspace()
 toolbar.addaction("new")
 ```
 
-__menu definition__
+__menu definition using actions__
 ```lua
 actions.menubar = {
 {
   title = _L['_File'],
-  {"new","open","recent","reload","save","saveas","saveall",SEPARATOR,
-   "close","closeall",SEPARATOR,
-   "session_load","session_save",SEPARATOR,
-   "quit"}
+  {"new", "open", "recent", "reload", "save", "saveas", "saveall", SEPARATOR,
+   "close", "closeall", SEPARATOR, "session_load", "session_save", SEPARATOR, "quit"}
 },
 ...
+--right-click context menu
+actions.context_menu = {
+  {"undo", "redo", SEPARATOR, "cut", "copy", "paste", "delete_char", SEPARATOR, "selectall"}
+}
+--tabbar context menu
+actions.tab_context_menu = {
+  {"close", SEPARATOR, "save", "saveas", SEPARATOR, "reload"}
+}
 ```
 
 Some creation examples:
@@ -68,3 +74,24 @@ local function mrectog_text()
 end
 actions.add("toggle_macrorec", '_Start/stop macro recording', mrec_toggle, "cf7", mrectog_icon, nil, mrectog_text)
 ```
+
+__name + menu text + command + accelerator + dynamic icon + CHECK-BOX + dynamic button text__
+```lua
+local function tcv_status()
+  return (toolbar.config_toolbar_shown and 1 or 2) --check
+end
+local function tcv_icon()
+  if toolbar.config_toolbar_shown then
+    return "ttb-proj-c"
+  end
+  return "visualization"
+end
+local function tcv_text()
+  if toolbar.config_toolbar_shown then
+    return "Hide configuration panel"
+  end
+  return "Show configuration panel"
+end
+actions.add("toggle_viewcfgpanel", 'Sh_ow Config panel', toolbar.toggle_showconfig, "cf9", tcv_icon, tcv_status, tcv_text)
+```
+![action in action](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/action.png "Action in action")
