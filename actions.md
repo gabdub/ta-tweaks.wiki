@@ -98,13 +98,15 @@ actions.add("toggle_viewcfgpanel", 'Sh_ow Config panel', toolbar.toggle_showconf
 
 __Select command (Ctrl+Shift+E)__
 
-All defined actions are listed in the "Select command" dialog.
+All defined actions are listed in the "Run command" dialog that is shown when the "Select command" is run.
 
 ![action list](https://github.com/gabdub/ta-tweaks/wiki/img/actionlist.png "Action list")
 
 __macro recording using actions__
 
-All run actions can be recorded, played back and saved to a file for later use.
-Typed text is encoded like an action that start with "!".
+* All run actions can be recorded, played back and saved to a file for later use
+* Typed text is encoded like an action that starts with "!" (this text will be "inserted" when played back)
+* The "Select command" can be used as an action choser when recording macros (the "Select command" action is not recorded but the choosen action it is)
+* If an action call another, only the first (top level action) is recorded
 
 ![macro recording in action](https://github.com/gabdub/ta-tweaks/wiki/img/macrorec.gif "Macro recording in action")
