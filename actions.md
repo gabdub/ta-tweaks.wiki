@@ -105,6 +105,6 @@ All defined actions are listed in the "Select command" dialog.
 __macro recording using actions__
 
 All run actions can be recorded, played back and saved to a file for later use.
-Typep text is encoded like an action that start with "!".
+Typed text is encoded like an action that start with "!".
 
 ![macro recording in action](https://github.com/gabdub/ta-tweaks/wiki/img/macrorec.gif "Macro recording in action")
