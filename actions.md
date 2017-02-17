@@ -95,3 +95,6 @@ end
 actions.add("toggle_viewcfgpanel", 'Sh_ow Config panel', toolbar.toggle_showconfig, "cf9", tcv_icon, tcv_status, tcv_text)
 ```
 ![action in action](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/action.png "Action in action")
+
+__macro recording using actions__
+![macro recording in action](https://github.com/gabdub/ta-tweaks/wiki/img/macrorec.gif "Macro recording in action")
