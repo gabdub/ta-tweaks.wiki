@@ -96,6 +96,23 @@ actions.add("toggle_viewcfgpanel", 'Sh_ow Config panel', toolbar.toggle_showconf
 ```
 ![action in action](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/action.png "Action in action")
 
+__State update__
+
+When an action state changes, __actions.updateaction()__ must be called to reflect the new state in menus and toolbars. For example:
+
+```lua
+function Proj.goprev_status() --go prev position
+  return ((jump_list.pos >= 1) and 0 or 8) --8=disabled
+end
+function Proj.gonext_status() --go next position
+  return ((jump_list.pos < #jump_list) and 0 or 8) --8=disabled
+end
+function Proj.update_go_toolbar()
+  actions.updateaction("prev_position")
+  actions.updateaction("next_position")
+end
+```
+
 __Select command (Ctrl+Shift+E)__
 
 All defined actions are listed in the "Run command" dialog that is shown when the "Select command" is run.
@@ -110,3 +127,26 @@ __macro recording using actions__
 * If an action call another, only the first (top level action) is recorded
 
 ![macro recording in action](https://github.com/gabdub/ta-tweaks/wiki/img/macrorec.gif "Macro recording in action")
+
+__Actions compatibility__
+
+This example shows how to change the [Export](https://foicica.com/wiki/export) module to be compatible with actions in an "optional" way.
+
+```lua
+if actions then
+  --USING ACTIONS--
+  actions.add("export_tohtml", 'Export to _HTML...', M.to_html)
+  local m_file= actions.getmenu_fromtitle(_L['_File'])
+  local mit= m_file[1]
+  table.insert(mit, #mit - 1, "") -- separator
+  table.insert(mit, #mit - 1, "export_tohtml")
+else
+  --ORIGINAL CODE--
+  local m_file = textadept.menu.menubar[_L['_File']]
+  table.insert(m_file, #m_file - 1, {''}) -- separator
+  table.insert(m_file, #m_file - 1, {
+    title = 'E_xport',
+    {'Export to _HTML...', M.to_html}
+  })
+end
+```
