@@ -97,11 +97,13 @@ actions.add("toggle_viewcfgpanel", 'Sh_ow Config panel', toolbar.toggle_showconf
 ![action in action](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/action.png "Action in action")
 
 __Select command (Ctrl+Shift+E)__
+
 All defined actions are listed in the "Select command" dialog.
 
 ![action list](https://github.com/gabdub/ta-tweaks/wiki/img/actionlist.png "Action list")
 
 __macro recording using actions__
+
 All run actions can be recorded, played back and saved to a file for later use.
 Typep text is encoded like an action that start with "!".
 
