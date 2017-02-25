@@ -150,3 +150,5 @@ else
   })
 end
 ```
+
+see [actions code](https://github.com/gabdub/ta-tweaks/tree/master/modules/textadept)
