@@ -56,3 +56,6 @@ require('project')
 **Project File Search**
 
 ![file search](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/ta_search.png "Search text in Project files")
+
+
+see [project code](https://github.com/gabdub/ta-tweaks/tree/master/modules/project)
