@@ -30,3 +30,5 @@ _Optional:_
 --replace CTRL+F with SHIFT+F3
 keys.cf =  keys.sf3
 ```
+
+see [goto_nearest code](https://github.com/gabdub/ta-tweaks/tree/master/modules/goto_nearest)
