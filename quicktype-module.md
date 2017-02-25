@@ -4,3 +4,5 @@ this module adds the following bindings:
 * __ALT+9__: multiline typer = type some text at the beginning / end of each text line
 * __CONTROL+, CONTROL+.__: Goto previous/next lua function/C-block begin
 * __CONTROL+; CONTROL+:__: Goto previous/next lua function end/C-block end
+
+[quicktype code](https://github.com/gabdub/ta-tweaks/tree/master/modules/quicktype)
