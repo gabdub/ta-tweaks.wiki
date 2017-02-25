@@ -91,3 +91,5 @@ see also:
 * [tatoolbar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar)
 * [status bar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---status-bar)
 * [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)
+
+see [toolbar code](https://github.com/gabdub/ta-tweaks/tree/master/modules/toolbar)
