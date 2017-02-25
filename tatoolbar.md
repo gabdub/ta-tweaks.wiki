@@ -194,3 +194,5 @@ see also:
 * [configuration panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---configuration-panel)
 * [status bar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---status-bar)
 * [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)
+
+see [tatoolbar code](https://github.com/gabdub/ta-tweaks/tree/master/tatoolbar/src)
