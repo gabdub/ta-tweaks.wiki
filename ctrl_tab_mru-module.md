@@ -17,3 +17,5 @@ Copy _ctrl_tab_mru_ module into __~/.textadept/modules__ and add the following t
 ```lua
 require('ctrl_tab_mru')
 ```
+
+[ctrl_tab_mru code](https://github.com/gabdub/ta-tweaks/tree/master/modules/ctrl_tab_mru)
