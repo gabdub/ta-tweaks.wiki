@@ -5,4 +5,11 @@ this module adds the following bindings:
 * __CONTROL+, CONTROL+.__: Goto previous/next lua function/C-block begin
 * __CONTROL+; CONTROL+:__: Goto previous/next lua function end/C-block end
 
-[quicktype code](https://github.com/gabdub/ta-tweaks/tree/master/modules/quicktype)
+__Usage:__
+
+Copy _quicktype_ module into __~/.textadept/modules__ and add the following to your personal _init.lua_ file:
+```lua
+require('quicktype')
+```
+
+see [quicktype code](https://github.com/gabdub/ta-tweaks/tree/master/modules/quicktype)
