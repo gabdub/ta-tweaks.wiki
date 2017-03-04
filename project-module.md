@@ -42,6 +42,7 @@ __Usage:__
 Copy _project_ module into __~/.textadept/modules__ and the folders _themes_ and _lexers_ into __~/.textadept/__
 and add the following to your personal _init.lua_ file (or use the provided _init.lua_ file as an example):
 ```lua
+require('util')
 require('project')
 ```
 
