@@ -23,6 +23,7 @@ __Usage:__
 
 Copy _goto_nearest_ module into __~/.textadept/modules__ and add the following to your personal _init.lua_ file:
 ```lua
+require('util')
 require('goto_nearest')
 ```
 _Optional:_
