@@ -15,6 +15,7 @@ __Usage:__
 
 Copy _ctrl_tab_mru_ module into __~/.textadept/modules__ and add the following to your personal _init.lua_ file:
 ```lua
+require('util')
 require('ctrl_tab_mru')
 ```
 
