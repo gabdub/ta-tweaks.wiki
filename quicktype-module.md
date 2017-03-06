@@ -9,6 +9,7 @@ __Usage:__
 
 Copy _quicktype_ module into __~/.textadept/modules__ and add the following to your personal _init.lua_ file:
 ```lua
+require('util')
 require('quicktype')
 ```
 
