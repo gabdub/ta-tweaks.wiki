@@ -98,9 +98,12 @@ __update ui__
 Instead of calling some of this functions directly, it's better to use theming and __requiere('toolbar')__
 (see some examples below)
 
-The _filediff_ object adds the following functions:
-
 __filediff__
+
+![filediff](https://github.com/gabdub/ta-tweaks/wiki/img/filediff.png "File diff")
+
+
+The _filediff_ object adds the following functions:
 
 * filediff._setfile(num, filecontent)_ sets file num (1 or 2) content to compare
 * filediff._getdiff(num, dlist)_ returns an int array with the differences:
