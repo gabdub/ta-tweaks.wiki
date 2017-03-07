@@ -118,7 +118,7 @@ The _filediff_ object adds the following functions:
 
 __Usage:__
 
-* copy tatoolbar/src (ta_toolbar.c, ta_toolbar.h, ta_glue.c and Makefile) into Textadept/src folder
+* copy tatoolbar/src (ta_toolbar.c, ta_toolbar.h, ta_glue.c, ta_filediff.c, ta_filediff.h, and Makefile) into Textadept/src folder
 * edit the current Textadept/src/textadept.c file, adding the lines shown in src/textadept.c that contains the
   text "USE_TA_TOOLBAR" (I try to keep textadept.c up to date, so you can just overwrite it when compiling the last version)
 * optionaly copy the lines that contains "UNUSED()" to supress some warnings when compiling on Win32
