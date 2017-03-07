@@ -1,4 +1,5 @@
-This code adds toolbars to textadept (__compiling is required__):
+This code adds toolbars to textadept, allows to gray and check menu items and adds functions to
+compare files and strings (__compiling is required__):
 
 Each toolbar can be used as you wish but the default implementation is as follows:
 * #0: The horizontal top toolbar is used to show buttons and tabs
@@ -9,7 +10,7 @@ Each toolbar can be used as you wish but the default implementation is as follow
 
 ![4 toolbars in action](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/tab-win12.png "4 toolbars in action")
 
-Tatoolbar also allows to gray and check menu items:
+Tatoolbar allows to gray and check menu items:
 
 ![Menu changes](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/ttbmenu.png "Menu changes")
 
@@ -89,8 +90,28 @@ __menuitem__
   The same ID can be used in several menuitems at the same time. The first letter of a menuitem allows to sets
   it's type: TAB (__\t__) = check item, BACKSP (__\b__) = first radio item of a radio group, NEWLINE (__\n__) = radio item of the same radio group.
 
+__update ui__
+* toolbar.updatebuffinfo(onoff) des/activates buffer UI updates: window title (buffer filename), status bar
+  panels (buffer position, lexer, eol, etc) and toolbar changes (active tab). These changes are saved and posponed
+  until _toolbar.updatebuffinfo(true)_ is called. This prevents flickering when updating files in a non active view.
+
 Instead of calling some of this functions directly, it's better to use theming and __requiere('toolbar')__
 (see some examples below)
+
+The _filediff_ object adds the following functions:
+
+__filediff__
+
+* filediff._setfile(num, filecontent)_ sets file num (1 or 2) content to compare
+* filediff._getdiff(num, dlist)_ returns an int array with the differences:
+  * dlist= 1: (line from, line to) lines that are only in file #num (inserted in #num = deleted in the other file)
+  * dlist= 2: (line num, other file line num) modified lines (1 line changed in both files)
+  * dlist= 3: (line num, count) number of blank lines needed to add under line "num" to align equal lines between files
+  * dlist= 4: (nfile, char pos from, len) chars that are only in file1 or file2 (num param is ignored)
+    NOTE: char ranges (dlist=2) are generated only for 1 line ranges (this lines are excluded from dlist=1)
+* filediff._strdiff(str1,str2)_ returns an int array with (char pos from, len) chars that are only in str1
+  (inserted in str1 = deleted in str2)
+
 
 __Usage:__
 
