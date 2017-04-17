@@ -4,7 +4,8 @@ this module adds the following bindings:
 * __F4__: _(in a regular file)_ Go to project view
 * __SHIFT+F4__: Show/Hide project view
 * __F5__: _(in project view)_ Refresh syntax highlighting + project folding
-* __F6__: _(in a regular file)_ Compare the file to SVN/GIT HEAD (on / off)
+* __F6__: _(in a regular file)_ Compare current file to SVN/GIT HEAD (on / off)
+* __F8__: _(in a regular file)_ Compare the file in the left panel with the file in the right panel (on / off)
 * __CTRL+H__: _(in project view)_ Show the complete path of the file in the selected row
 * __CTRL+SHIFT+O__: Snapopen project files
 * __ALT+O__: Open a file using the selected text or the text under the cursor or change buffer extension {c,cpp} <--> {h,hpp} or ask
