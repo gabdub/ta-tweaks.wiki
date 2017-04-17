@@ -4,6 +4,7 @@ this module adds the following bindings:
 * __F4__: _(in a regular file)_ Go to project view
 * __SHIFT+F4__: Show/Hide project view
 * __F5__: _(in project view)_ Refresh syntax highlighting + project folding
+* __F6__: _(in a regular file)_ Compare the file to SVN/GIT HEAD (on / off)
 * __CTRL+H__: _(in project view)_ Show the complete path of the file in the selected row
 * __CTRL+SHIFT+O__: Snapopen project files
 * __ALT+O__: Open a file using the selected text or the text under the cursor or change buffer extension {c,cpp} <--> {h,hpp} or ask
@@ -21,7 +22,7 @@ __Features:__
 
 * Textadept version 8 and 9 compatible
 * Allow to group files in projects
-* Use a simple text format (see _proj_data.lua_)
+* Use a simple text format. See [proj_data.lua](https://github.com/gabdub/ta-tweaks/tree/master/modules/project/proj_data.lua)
 * One view is used to show the project files as a vertical list (read only)
 * Double click opens the file
 * The current file is hilited
@@ -36,6 +37,9 @@ __Features:__
 * RUN command parameter __%{projfiles.ext1.ext2...}__ only project files with the given extensions are included
 * Select more than one file or command to open/run several at once
 * Edit menu: Trim trailing spaces
+* SVN and GIT: multiple repositories per project
+* SVN and GIT: compare file to HEAD
+* SVN and GIT: get basic file info ("svn info" / "git show")
 
 __Usage:__
 
