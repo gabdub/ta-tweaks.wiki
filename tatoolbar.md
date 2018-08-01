@@ -117,6 +117,14 @@ The _filediff_ object adds the following functions:
 * filediff._strdiff(str1,str2)_ returns an int array with (char pos from, len) chars that are only in str1
   (inserted in str1 = deleted in str2)
 
+__MINIMAP__
+
+The _minimap_ object adds the following functions:
+
+* minimap._init(buffnum, linecount, [yszbox] )_ init the minimap: buffer number, buffer line count, change box size in pixels
+* minimap._hilight(linenum, color, [exclusive] )_ set line color, exclusive = only if not previously set
+* minimap._getclickline()_ returns the last clicked line number
+* minimap._scrollpos(linesscreen, firstvisible, color)_ set scroll bar position and size
 
 __Usage:__
 
