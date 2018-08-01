@@ -131,6 +131,7 @@ __Usage:__
 * copy tatoolbar/src (ta_toolbar.c, ta_toolbar.h, ta_glue.c, ta_filediff.c, ta_filediff.h, and Makefile) into Textadept/src folder
 * edit the current Textadept/src/textadept.c file, adding the lines shown in src/textadept.c that contains the
   text "USE_TA_TOOLBAR" (I try to keep textadept.c up to date, so you can just overwrite it when compiling the last version)
+* check the proper TA version is set in: __#define TA_VERSION 100__ _//textadept version 10.0 (100) or 9.6 (96)_
 * optionaly copy the lines that contains "UNUSED()" to supress some warnings when compiling on Win32
 * Compile Textadept: https://foicica.com/textadept/manual.html#Compiling
 * copy themes files in user's textadept folder (~/.textadept/toolbar) or choose some icons from (toolbar/icons)
