@@ -10,18 +10,22 @@ You can add more panels and choose which options to save (comments are added aut
 ```
 ;===[ Toolbar ]===
 ;THEME
-tbtheme:2
+tbtheme:1
 ;TABS
 ;Tabs position
 tbtabs:2
 ;Show close button
-tbtabclose:3
+tbtabclose:1
 ;Close with double click
-tbtab2clickclose:3
+tbtab2clickclose:2
 ;STATUS BAR
 tbshowstatbar:true
 ;VERTICAL BAR
 tbvertbar:1
+;MINI MAP
+tbshowminimap:true
+tbhidemmapcfg:true
+tbreplvscroll:true
 ;===[ Color ]===
 ;Editor
 color.text_fore:0x101000
@@ -29,17 +33,22 @@ color.text_back:0xd6e7ff
 color.caret:0x362b00
 ......
 ;Diff Lexer
-color.red:0x2f32dc
-color.green:0x006030
+color.yellow:0x7FFFFF
+color.red:0x9999FF
+color.green:0x7AE584
 ;TYPER
 ;Order
 ctypeorder:1
 ;Format
 ctypeformat:1
+;IMPORT
 ;===========
 LEXER:INDENT
-ansi_c:s4
-lua:s4
+lua:s2
+asm:s2
+cpp:s2
+mas:s4
+ansi_c:s2
 text:s2
 ```
 
