@@ -1,5 +1,5 @@
 This code adds toolbars to textadept, allows to gray and check menu items and adds functions to
-compare files and strings (__compiling is required__):
+compare files and strings (__COMPILING is required__):
 
 Each toolbar can be used as you wish but the default implementation is as follows:
 * #0: The horizontal top toolbar is used to show buttons and tabs
@@ -117,7 +117,7 @@ The _filediff_ object adds the following functions:
 * filediff._strdiff(str1,str2)_ returns an int array with (char pos from, len) chars that are only in str1
   (inserted in str1 = deleted in str2)
 
-__MINIMAP__
+__minimap__
 
 The _minimap_ object adds the following functions:
 
@@ -126,7 +126,7 @@ The _minimap_ object adds the following functions:
 * minimap._getclickline()_ returns the last clicked line number
 * minimap._scrollpos(linesscreen, firstvisible, color)_ set scroll bar position and size
 
-__Usage:__
+__How to install:__
 
 * copy tatoolbar/src (ta_toolbar.c, ta_toolbar.h, ta_glue.c, ta_filediff.c, ta_filediff.h, and Makefile) into Textadept/src folder
 * edit the current Textadept/src/textadept.c file, adding the lines shown in src/textadept.c that contains the
@@ -170,7 +170,14 @@ if toolbar then
 end
 ```
 
-* Add some buttons:
+* Add some buttons using __actions__:
+
+```
+  toolbar.addaction("save")
+  toolbar.addaction("saveas")
+```
+
+* or without __actions__:
 
 ```
   toolbar.cmd("document-new", buffer.new,      "New [Ctrl+N]") --icon equals name, get from images path
