@@ -126,6 +126,9 @@ The _minimap_ object adds the following functions:
 * minimap._getclickline()_ returns the last clicked line number
 * minimap._scrollpos(linesscreen, firstvisible, color)_ set scroll bar position and size
 
+
+***
+
 __How to install:__
 
 * copy tatoolbar/src (ta_toolbar.c, ta_toolbar.h, ta_glue.c, ta_filediff.c, ta_filediff.h, and Makefile) into Textadept/src folder
@@ -139,9 +142,39 @@ __How to install:__
 * copy _toolbar_ module into __~/.textadept/modules__ for theming and easy of use
 * optionaly copy _htmltoolbar_ module into __~/.textadept/modules__
 
+
+***
+
+
 __Basic use:__
 
-* Create an empty horizontal toolbar (with 16x16 images), add this code to your init file:
+* Use the configured panels
+```
+if toolbar then
+  require('toolbar')
+  require('htmltoolbar')
+
+  --set the configured theme
+  toolbar.set_theme_from_config()
+
+  --change theme defaults here
+  --toolbar.back[2]="ttb-back2-same"
+  --toolbar.back[2]="ttb-back2-down"
+
+  --create the configured toolbars
+  toolbar.create_from_config()
+
+  --add some buttons
+  toolbar.addaction("save")
+
+  -- MINI MAP (toolbar #4)
+  if minimap then toolbar.minimap_setup() end
+
+  --toolbars are ready to show
+  toolbar.ready()
+```
+
+* Or create toolbars manually:
 ```
 if toolbar then
   function toolbar.cmd(name,func,tooltip,icon)
