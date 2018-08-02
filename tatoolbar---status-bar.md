@@ -2,7 +2,7 @@ __Features:__
 
 * It uses the same theme as the toolbar
 * The first field (ui.statusbartext) allows to read texts partially shown using tooltips
-* Click over a field to: goto a line, goto a line+column, select a lexer from a list, open the configuration
+* Click on a field to: goto a line, goto a line+column, select a lexer from a list, open the configuration
   panel to select a new EOL mode, indentation or select the current encoding from a list
 
 **default status-bar**
