@@ -157,8 +157,7 @@ if toolbar then
   --set the configured theme
   toolbar.set_theme_from_config()
 
-  --change theme defaults here
-  --toolbar.back[2]="ttb-back2-same"
+  --change some theme defaults here
   --toolbar.back[2]="ttb-back2-down"
 
   --create the configured toolbars
@@ -166,12 +165,11 @@ if toolbar then
 
   --add some buttons
   toolbar.addaction("save")
+  ...
 
-  -- MINI MAP (toolbar #4)
   if minimap then toolbar.minimap_setup() end
-
-  --toolbars are ready to show
   toolbar.ready()
+end
 ```
 
 * Or create toolbars manually:
