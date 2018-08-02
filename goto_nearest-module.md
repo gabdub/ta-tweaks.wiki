@@ -9,7 +9,6 @@
 
 __Features:__
 
-* Textadept version 8 and 9 compatible
 * Quick search of the selected text (if not text is selected, repeat last search)
 * All the buffers use the same 'last searched text' and search options
 * Based on Ultra-Edit editor F3 search key
