@@ -21,7 +21,6 @@ this module adds the following bindings:
 
 __Features:__
 
-* Textadept version 8 and 9 compatible
 * Allow to group files in projects
 * Use a simple text format. See [proj_data.lua](https://github.com/gabdub/ta-tweaks/tree/master/modules/project/proj_data.lua)
 * One view is used to show the project files as a vertical list (read only)
