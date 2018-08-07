@@ -39,7 +39,8 @@ __groups__
 __buttons__
 
 * toolbar._addbutton(button-name,tooltiptext)_ adds a graphic button to the current edited button-group (icon=button-name)
-* toolbar._addtext(button-name,text,tooltiptext,W)_ adds a text button or text (button-name="") to the current edited button-group. width: W=0:use text width, >0:fix width
+* toolbar._addtext(button-name,text,tooltiptext,W,dropbutton)_ adds a text button or text (button-name="") to the current edited button-group. width: W=0:use text width, >0:fix width.
+dropbutton: show a drop down button.
 * toolbar._addlabel(text,tooltiptext,W,leftalign,bold,[lblname])_ adds a text label to the current edited button-group. width: W=0:use text width, >0:fix width.
   "lblname" is only required for changing the label text dinamically
 * toolbar._addspace([space],[hidebar])_ adds some space (separator) to the current edited button-group
