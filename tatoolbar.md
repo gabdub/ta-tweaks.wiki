@@ -98,7 +98,7 @@ __update ui__
   panels (buffer position, lexer, eol, etc) and toolbar changes (active tab). These changes are saved and posponed
   until _toolbar.updatebuffinfo(true)_ is called. This prevents flickering when updating files in a non active view.
 
-Instead of calling some of this functions directly, it's better to use theming and __requiere('toolbar')__
+Instead of calling some of this functions directly, it's better to use theming and __require('toolbar')__
 (see some examples below)
 
 __filediff__
