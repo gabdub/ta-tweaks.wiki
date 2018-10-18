@@ -18,5 +18,6 @@ see also:
 * [tatoolbar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar)
 * [configuration panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---configuration-panel)
 * [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)
+* [left panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---left-panel)
 
 see [toolbar code](https://github.com/gabdub/ta-tweaks/tree/master/modules/toolbar)

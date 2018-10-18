@@ -37,8 +37,10 @@ Add __require('listtoolbar')__ to init.lua to activate.
 
 see also:
 * [tatoolbar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar)
+* [configuration panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---configuration-panel)
 * [status bar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---status-bar)
 * [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)
 
-see [htmltoolbar code](https://github.com/gabdub/ta-tweaks/tree/master/modules/htmltoolbar)
-- [listtoolbar code](https://github.com/gabdub/ta-tweaks/tree/master/modules/listtoolbar)
+see code:
+* [htmltoolbar](https://github.com/gabdub/ta-tweaks/tree/master/modules/htmltoolbar)
+* [listtoolbar](https://github.com/gabdub/ta-tweaks/tree/master/modules/listtoolbar)
