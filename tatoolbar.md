@@ -138,7 +138,7 @@ see [constants.lua](https://github.com/gabdub/ta-tweaks/tree/master/modules/tool
 __How to install:__
 
 * Consult the Textadept documentation on how to compile it: https://foicica.com/textadept/manual.html#Compiling
-* Make sure that all required packages are installed, all dependencies are satisfied (__make deps__) and that TA compiles without errors (__make__)
+* Make sure that all the required packages are installed, all the dependencies are satisfied (__make deps__) and that TA compiles without errors (__make__)
 * Rename Textadept __executable__, /src/__textadept.c__ and /src/__Makefile__ to backup them
 * Copy tatoolbar/src content (*.c, *.h, and Makefile) into Textadept/src folder
 * Go to Textadept/src folder and run __touch *.c__ to force recompiling all the C files
