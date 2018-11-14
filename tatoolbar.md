@@ -7,7 +7,8 @@ Each toolbar can be used as you wish but the default implementation is as follow
 * #2: The horizontal bottom toolbar is used as a status bar replacement
 * #3: The vertical right (external) toolbar is used as a configuration panel
 * #4: The vertical right (internal) toolbar is used to show the MINIMAP
-* #5: Pop-up toolbar
+* #5: Combobox drop down list (pop-up)
+* #6: Pop-up toolbar
 
 
 ![4 toolbars in action](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/tab-win12.png "4 toolbars in action")
@@ -38,7 +39,7 @@ __groups__
 
 __buttons__
 
-* toolbar._addbutton(button-name,tooltiptext,[base])_ adds a graphic button to the current edited button-group (icon=button-name). base=toolbar.TTBI-TB.xxx_BASE like CHECK_BASE, RADIO_BASE, etc.
+* toolbar._addbutton(button-name,tooltiptext,[base])_ adds a graphic button to the current edited button-group (icon=button-name). _base_ define where to find the default images in the group or toolbar=toolbar.TTBI-TB.xxx_BASE like CHECK_BASE, RADIO_BASE, etc.
 * toolbar._addtext(button-name,text,tooltiptext,W,dropbutton,leftalign,bold)_ adds a text button or text (button-name="") to the current edited button-group. width: W=0:use text width, >0:fix width.
 dropbutton: show a drop down button.
 * toolbar._addlabel(text,tooltiptext,W,leftalign,bold,[lblname])_ adds a text label to the current edited button-group. width: W=0:use text width, >0:fix width.
@@ -126,6 +127,10 @@ The _minimap_ object adds the following functions:
 * minimap._hilight(linenum, color, [exclusive] )_ set line color, exclusive = only if not previously set
 * minimap._getclickline()_ returns the last clicked line number
 * minimap._scrollpos(linesscreen, firstvisible, color)_ set scroll bar position and size
+
+__constants__
+
+see [tatoolbar code](https://github.com/gabdub/ta-tweaks/tree/master/modules/toolbar/constants.lua)
 
 
 ***
