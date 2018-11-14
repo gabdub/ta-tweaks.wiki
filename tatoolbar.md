@@ -137,16 +137,27 @@ see [constants.lua](https://github.com/gabdub/ta-tweaks/tree/master/modules/tool
 
 __How to install:__
 
-* copy tatoolbar/src (ta_toolbar.c, ta_toolbar.h, ta_glue.c, ta_filediff.c, ta_filediff.h, and Makefile) into Textadept/src folder
-* edit the current Textadept/src/textadept.c file, adding the lines shown in src/textadept.c that contains the
-  text "USE_TA_TOOLBAR" (I try to keep textadept.c up to date, so you can just overwrite it when compiling the last version)
-* check the proper TA version is set in: __#define TA_VERSION 100__ _//textadept version 10.0 (100) or 9.6 (96)_
-* optionaly copy the lines that contains "UNUSED()" to supress some warnings when compiling on Win32
-* Compile Textadept: https://foicica.com/textadept/manual.html#Compiling
-* copy themes files in user's textadept folder (~/.textadept/toolbar) or choose some icons from (toolbar/icons)
-  and copy them to "Textadept/core/images/bar/" folder (you can choose another icon location and set the path when calling toolbar.new())
-* copy _toolbar_ module into __~/.textadept/modules__ for theming and easy of use
-* optionaly copy _htmltoolbar_ module into __~/.textadept/modules__
+* Consult the Textadept documentation on how to compile it: https://foicica.com/textadept/manual.html#Compiling
+* Make sure that all required packages are installed, all dependencies are satisfied (__make deps__) and that TA compiles without errors (__make__)
+* Rename Textadept __executable__, /src/__textadept.c__ and /src/__Makefile__ to backup them
+* Copy tatoolbar/src content (*.c, *.h, and Makefile) into Textadept/src folder
+* Go to Textadept/src folder and run __touch *.c__ to force recompiling all the C files
+* Compile TA again (__make__)
+* Backup your __~/.textadept/init.lua__
+* Copy __init.lua__ and __toolbar_config__ into __~/.textadept/__
+* Copy __lexers__, __modules__, __themes__ and __toolbar__ folders into __~/.textadept/__
+
+_Note_: I try to keep textadept.c and Makefile up to date (the target TA version is set in: __#define TA_VERSION__)
+so you can just overwrite them when compiling. If you want to compile a different version, you can edit the current Textadept/src/textadept.c file
+and add the lines shown in src/textadept.c that contains the text "USE_TA_TOOLBAR" (and optionaly
+the lines that contains "UNUSED()" to supress some warnings when compiling on Win32) and add some lines to
+Makefile to compile ta_toolbar.c and ta_filediff.c.
+
+
+__Optional steps:__
+
+* Comment the modules you don't want to use in init.lua
+* Add your own customizations
 
 
 ***
@@ -178,7 +189,7 @@ if toolbar then
 end
 ```
 
-* Or create toolbars manually:
+* Or create the toolbars manually:
 ```
 if toolbar then
   function toolbar.cmd(name,func,tooltip,icon)
