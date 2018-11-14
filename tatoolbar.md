@@ -130,7 +130,7 @@ The _minimap_ object adds the following functions:
 
 __constants__
 
-see [tatoolbar code](https://github.com/gabdub/ta-tweaks/tree/master/modules/toolbar/constants.lua)
+see [constants.lua](https://github.com/gabdub/ta-tweaks/tree/master/modules/toolbar/constants.lua)
 
 
 ***
