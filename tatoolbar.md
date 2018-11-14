@@ -38,8 +38,8 @@ __groups__
 
 __buttons__
 
-* toolbar._addbutton(button-name,tooltiptext)_ adds a graphic button to the current edited button-group (icon=button-name)
-* toolbar._addtext(button-name,text,tooltiptext,W,dropbutton)_ adds a text button or text (button-name="") to the current edited button-group. width: W=0:use text width, >0:fix width.
+* toolbar._addbutton(button-name,tooltiptext,[base])_ adds a graphic button to the current edited button-group (icon=button-name). base=toolbar.TTBI-TB.xxx_BASE like CHECK_BASE, RADIO_BASE, etc.
+* toolbar._addtext(button-name,text,tooltiptext,W,dropbutton,leftalign,bold)_ adds a text button or text (button-name="") to the current edited button-group. width: W=0:use text width, >0:fix width.
 dropbutton: show a drop down button.
 * toolbar._addlabel(text,tooltiptext,W,leftalign,bold,[lblname])_ adds a text label to the current edited button-group. width: W=0:use text width, >0:fix width.
   "lblname" is only required for changing the label text dinamically
@@ -47,11 +47,9 @@ dropbutton: show a drop down button.
 * toolbar._gotopos([dx])_ changes next button position: new row/column + dx pixels in the current edited button-group
 * toolbar._gotopos(x,y)_ changes next button position to x,y (in pixels) in the current edited button-group
 * toolbar._enable(button-name,isenabled,[onlyinthistoolbar])_ enables/disables a button given its name
-* toolbar._seticon(button-name,icon,[nicon],[onlyinthistoolbar])_ sets/changes a button's icon (nicon: 0=normal/separator,1:disabled,2:hilighted,3:pressed)
-* toolbar._seticon("GROUP"/"TOOLBAR",icon,[nicon],[onlyinthistoolbar])_ sets/changes a group or global toolbar's icon (nicon: 0=background,1:separator,2:hilighted,3:pressed,
-  4=tabs background, 5-6-7=normal-tab, 8-9-10=disabled-tab, 11-12-13=hilighted tab, 14-15-16=active tab,
-  17-19=tab-scroll-left, 18-20=tab-scroll-right, 21-22=close tab, 23=tab changed,
-  24-25-26=hilighted text button, 27-28-29=hilight as pressed text button)
+* toolbar._selected(button-name,selected,pressed,[onlyinthistoolbar])_ selected:change button-name image (check-boxes); pressed:replace background (pressed buttons).
+* toolbar._seticon(button-name,icon,[nicon],[onlyinthistoolbar])_ sets/changes a button's icon (nicon: toolbar.TTBI-TB.ITxxx or BACKGROUND)
+* toolbar._seticon("GROUP"/"TOOLBAR",icon,[nicon],[onlyinthistoolbar])_ sets/changes a group or global toolbar's icon (nicon: toolbar.TTBI-TB.xxx)
 * toolbar._setbackcolor(button-name,color,[keep-background-img],[onlyinthistoolbar])_ sets/changes a button's background color
   (-1=transparent, -2=color-picker, -3=chosen color, -4=chosen-red, -5=chosen-green, -6=chosen-blue)
 * toolbar._setbackcolor("GROUP"/"TOOLBAR",color,[keep-background-img],[onlyinthistoolbar])_ sets/changes a group's or toolbar's background color (-1=transparent)
@@ -76,7 +74,9 @@ __tabs__
 __get__
 
 * toolbar._getpickcolor()_ returns the selected color in the color picker control (integer in 0xRRGGBB format)
-* toolbar._getversion()_ returns the ta-toolbar version (string) format = "1.0.2 (17 jan 2017)"
+* toolbar._getversion([opt])_ return a string according to opt= 0:ta-toolbar version: "1.0.13 (Nov 13 2018)",
+  1: compilation date :"Nov 13 2018", 2:target TA version:"10.2", 3:GTK version: "2.24.32".
+* toolbar._getflags(name)_ returns an integer with the flags for the current "TOOLBAR", "GROUP" or button-name (see toolbar.TTBF.xxx)
 
 __popup__
 
