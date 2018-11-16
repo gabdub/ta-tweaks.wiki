@@ -49,6 +49,7 @@ dropbutton: show a drop down button.
 * toolbar._gotopos(x,y)_ changes next button position to x,y (in pixels) in the current edited button-group
 * toolbar._enable(button-name,isenabled,[onlyinthistoolbar])_ enables/disables a button given its name
 * toolbar._selected(button-name,selected,pressed,[onlyinthistoolbar])_ selected:change button-name image (check-boxes); pressed:replace background (pressed buttons).
+* toolbar._ensurevisible(button-name,[onlyinthistoolbar])_ ensure that button-name is visible (only if inside an scrollable group)
 * toolbar._seticon(button-name,icon,[nicon],[onlyinthistoolbar])_ sets/changes a button's icon (nicon: toolbar.TTBI-TB.ITxxx or BACKGROUND)
 * toolbar._seticon("GROUP"/"TOOLBAR",icon,[nicon],[onlyinthistoolbar])_ sets/changes a group or global toolbar's icon (nicon: toolbar.TTBI-TB.xxx)
 * toolbar._setbackcolor(button-name,color,[keep-background-img],[onlyinthistoolbar])_ sets/changes a button's background color
