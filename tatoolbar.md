@@ -31,7 +31,7 @@ __groups__
 * toolbar._seltoolbar(toolbar-num(int) or isvertical(bool), [groupnum])_ selects which toolbar/group to edit
 * toolbar._addgroup(xcontrol,ycontrol,width,height,[hidden])_ adds a buttons group to the current edited toolbar
   (x/y control: 0=allow groups before and after  1=no groups at the left/top  2=no groups at the right/bottom  3=exclusive row/col
-  +4=expand  +8=use items size)
+  +4=expand  +8=use items size  +16=vert-scroll  +32=show-vscroll)
 * toolbar._addtabs(xmargin,xsep,withclose,mod-show,fontsz,fontyoffset,[tab-dragging],[xcontrol],[height])_ shows tabs in the current edited toolbar
   (tabs use their own group. xcontrol: 0=allow groups before and after  1=no groups at the left  2=no groups at the right
   3=exclusive row  +4=expand  +8:use items size for width)
