@@ -18,17 +18,17 @@ Tatoolbar allows to gray and check menu items:
 ![Menu changes](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/ttbmenu.png "Menu changes")
 
 
-The _toolbar_ object adds the following functions to **textadept**:
+The _toolbar_ object adds the following functions to **textadept** (_version: 1.0.25 (Dec 19 2018)_):
 
 __toolbars__
 
 * toolbar._new(barsize,buttonsize,imgsize,toolbar-num(int) or isvertical(bool),[imgpath])_ creates an empty toolbar with square buttons (_toolbar-num_ = 0/false:top, 1/true:vertical, 2:status-bar, 3:config-panel)
 * toolbar._adjust(bwidth,bheight,xmargin,ymargin,xoff,yoff)_ allows to fine tune some parameters
-* toolbar._show(show)_ shows/hides the current edited toolbar
+* toolbar._show(show,[newsize])_ shows/hides the current edited toolbar; newsize= change toolbar width/height
 
 __groups__
 
-* toolbar._seltoolbar(toolbar-num(int) or isvertical(bool), [groupnum])_ selects which toolbar/group to edit
+* toolbar._seltoolbar(toolbar-num(int) or isvertical(bool), [groupnum], [emptygroup])_ selects which toolbar/group to edit; emptygroup= delete all items inside the group
 * toolbar._addgroup(xcontrol,ycontrol,width,height,[hidden])_ adds a buttons group to the current edited toolbar
   (x/y control: 0=allow groups before and after  1=no groups at the left/top  2=no groups at the right/bottom  3=exclusive row/col
   +4=expand  +8=use items size  +16=vert-scroll  +32=show-vscroll)
@@ -40,10 +40,10 @@ __groups__
 __buttons__
 
 * toolbar._addbutton(button-name,tooltiptext,[base])_ adds a graphic button to the current edited button-group (icon=button-name). _base_ define where to find the default images in the group or toolbar=toolbar.TTBI-TB.xxx_BASE like CHECK_BASE, RADIO_BASE, etc.
-* toolbar._addtext(button-name,text,tooltiptext,W,dropbutton,leftalign,bold)_ adds a text button or text (button-name="") to the current edited button-group. width: W=0:use text width, >0:fix width.
-dropbutton: show a drop down button.
-* toolbar._addlabel(text,tooltiptext,W,leftalign,bold,[lblname])_ adds a text label to the current edited button-group. width: W=0:use text width, >0:fix width.
-  "lblname" is only required for changing the label text dinamically
+* toolbar._addtext(button-name,text,tooltiptext,W,dropbutton,leftalign,bold,[xoff],[yoff])_ adds a text button or text (button-name="") to the current edited button-group. width: W=0:use text width, >0:fix width.
+dropbutton: show a drop down button. xoff/yoff= move the text relative to the item box.
+* toolbar._addlabel(text,tooltiptext,W,leftalign,bold,[lblname],[xoff],[yoff])_ adds a text label to the current edited button-group. width: W=0:use text width, >0:fix width.
+  "lblname" is only required for changing the label text dinamically. xoff/yoff= move the text relative to the item box.
 * toolbar._addspace([space],[hidebar])_ adds some space (separator) to the current edited button-group
 * toolbar._gotopos([dx])_ changes next button position: new row/column + dx pixels in the current edited button-group
 * toolbar._gotopos(x,y)_ changes next button position to x,y (in pixels) in the current edited button-group
