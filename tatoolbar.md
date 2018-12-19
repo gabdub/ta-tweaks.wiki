@@ -18,7 +18,7 @@ Tatoolbar allows to gray and check menu items:
 ![Menu changes](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/ttbmenu.png "Menu changes")
 
 
-The _toolbar_ object adds the following functions to **textadept** (_version: 1.0.25 (Dec 19 2018)_):
+The _toolbar_ object adds the following functions to **textadept** (_version: 1.0.25 - Dec 19 2018_):
 
 __toolbars__
 
@@ -41,9 +41,9 @@ __buttons__
 
 * toolbar._addbutton(button-name,tooltiptext,[base])_ adds a graphic button to the current edited button-group (icon=button-name). _base_ define where to find the default images in the group or toolbar=toolbar.TTBI-TB.xxx_BASE like CHECK_BASE, RADIO_BASE, etc.
 * toolbar._addtext(button-name,text,tooltiptext,W,dropbutton,leftalign,bold,[xoff],[yoff])_ adds a text button or text (button-name="") to the current edited button-group. width: W=0:use text width, >0:fix width.
-dropbutton: show a drop down button. xoff/yoff= move the text relative to the item box.
+dropbutton: show a drop down button. xoff/yoff= move the text relative to the default position.
 * toolbar._addlabel(text,tooltiptext,W,leftalign,bold,[lblname],[xoff],[yoff])_ adds a text label to the current edited button-group. width: W=0:use text width, >0:fix width.
-  "lblname" is only required for changing the label text dinamically. xoff/yoff= move the text relative to the item box.
+  "lblname" is only required for changing the label text dinamically. xoff/yoff= move the text relative to the default position.
 * toolbar._addspace([space],[hidebar])_ adds some space (separator) to the current edited button-group
 * toolbar._gotopos([dx])_ changes next button position: new row/column + dx pixels in the current edited button-group
 * toolbar._gotopos(x,y)_ changes next button position to x,y (in pixels) in the current edited button-group
