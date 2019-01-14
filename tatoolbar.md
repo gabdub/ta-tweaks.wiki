@@ -4,12 +4,14 @@ compare files and strings (__COMPILING is required__):
 Each toolbar can be used as you wish but the default implementation is as follows:
 * #0: The horizontal top toolbar is used to show buttons and tabs
 * #1: The vertical left toolbar is used to show buttons or lists
-* #2: The horizontal bottom toolbar is used as a status bar replacement
+* #2: The horizontal bottom (external) toolbar is used as a status bar replacement
 * #3: The vertical right (external) toolbar is used as a configuration panel
 * #4: The vertical right (internal) toolbar is used to show the MINIMAP
-* #5: Combobox drop down list (pop-up)
-* #6: Pop-up toolbar
+* #5: The horizontal bottom (internal) toolbar is used as a results panel
+* #6: Combobox drop down list (pop-up)
+* #7..10: Pop-up toolbar
 
+![Toolbars](https://github.com/gabdub/ta-tweaks/wiki/img/tatb.png "Toolbars")
 
 ![4 toolbars in action](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/tab-win12.png "4 toolbars in action")
 
@@ -18,7 +20,7 @@ Tatoolbar allows to gray and check menu items:
 ![Menu changes](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/ttbmenu.png "Menu changes")
 
 
-The _toolbar_ object adds the following functions to **textadept** (_version: 1.0.25 - Dec 19 2018_):
+The _toolbar_ object adds the following functions to **textadept** (_current version: 1.0.33 - Jan 12 2019_):
 
 __toolbars__
 
@@ -47,9 +49,10 @@ dropbutton: show a drop down button. xoff/yoff= move the text relative to the de
 * toolbar._addspace([space],[hidebar])_ adds some space (separator) to the current edited button-group
 * toolbar._gotopos([dx])_ changes next button position: new row/column + dx pixels in the current edited button-group
 * toolbar._gotopos(x,y)_ changes next button position to x,y (in pixels) in the current edited button-group
-* toolbar._enable(button-name,isenabled,[onlyinthistoolbar])_ enables/disables a button given its name
+* toolbar._enable(button-name,isenabled,[isgrayed],[onlyinthistoolbar])_ enables/disables a button given its name
 * toolbar._selected(button-name,selected,pressed,[onlyinthistoolbar])_ selected:change button-name image (check-boxes); pressed:replace background (pressed buttons).
 * toolbar._ensurevisible(button-name,[onlyinthistoolbar])_ ensure that button-name is visible (only if inside an scrollable group)
+* toolbar._collapse(name,collapse,[hide height],[onlyinthistoolbar])_ collapse/expand a block of items under this one
 * toolbar._seticon(button-name,icon,[nicon],[onlyinthistoolbar])_ sets/changes a button's icon (nicon: toolbar.TTBI-TB.ITxxx or BACKGROUND)
 * toolbar._seticon("GROUP"/"TOOLBAR",icon,[nicon],[onlyinthistoolbar])_ sets/changes a group or global toolbar's icon (nicon: toolbar.TTBI-TB.xxx)
 * toolbar._setbackcolor(button-name,color,[keep-background-img],[onlyinthistoolbar])_ sets/changes a button's background color
@@ -59,6 +62,8 @@ dropbutton: show a drop down button. xoff/yoff= move the text relative to the de
 * toolbar._settooltip(button-name,tooltip,[onlyinthistoolbar])_ changes a button's tooltip
 * toolbar._settext(button-name,text,[tooltip],[onlyinthistoolbar])_ changes a text button's text (and tooltip)
 * toolbar._textfont(fontsize,fontyoffset,NORMcol,GRAYcol)_ changes the default text buttons font size and colors in the current edited toolbar
+* toolbar._anchor(name,xright,anchor_end)_ anchor an item to the right of the group. xright= distance from item.xleft to toolbar.xright / 0 = left aligned. anchor_end: anchor item.xright (expand)
+* toolbar._setresize(name,h_resize,min-width)_ the button resize the toolbar
 
 __tabs__
 
@@ -79,6 +84,7 @@ __get__
 * toolbar._getversion([opt])_ return a string according to opt= 0:ta-toolbar version: "1.0.13 (Nov 13 2018)",
   1: compilation date :"Nov 13 2018", 2:target TA version:"10.2", 3:GTK version: "2.24.32".
 * toolbar._getflags(name)_ returns an integer with the flags for the current "TOOLBAR", "GROUP" or button-name (see toolbar.TTBF.xxx)
+* toolbar._getsize(tbnum)_ return the toolbar height (horizontal tb) or width (vertical tb)
 
 __popup__
 
