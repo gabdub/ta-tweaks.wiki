@@ -1,7 +1,7 @@
 This code adds toolbars to textadept, allows to gray and check menu items and adds functions to
 compare files and strings (__COMPILING is required__):
 
-Each toolbar can be used as you wish but the default implementation is as follows:
+Each toolbar can be used in many different ways. The default implementation is as follows:
 * #0: The horizontal top toolbar is used to show buttons and tabs
 * #1: The vertical left toolbar is used to show buttons or lists
 * #2: The horizontal bottom (external) toolbar is used as a status bar replacement
