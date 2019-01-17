@@ -8,8 +8,8 @@ Each toolbar can be used in many different ways. The default implementation is a
 * #3: The vertical right (external) toolbar is used as a configuration panel
 * #4: The vertical right (internal) toolbar is used to show the MINIMAP
 * #5: The horizontal bottom (internal) toolbar is used as a results panel
-* #6: Combobox drop down list (pop-up)
-* #7..10: Pop-up toolbar
+* #6: Pop-up used to show the combobox drop-down list
+* #7..10: Pop-up toolbars for general use
 
 ![Toolbars](https://github.com/gabdub/ta-tweaks/wiki/img/tatb.png "Toolbars")
 
