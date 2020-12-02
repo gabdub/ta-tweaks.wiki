@@ -2,14 +2,15 @@ This code adds toolbars to textadept, allows to gray and check menu items and ad
 compare files and strings (__COMPILING is required__):
 
 Each toolbar can be used in many different ways. The default implementation is as follows:
-* #0: The horizontal top toolbar is used to show buttons and tabs
-* #1: The vertical left toolbar is used to show buttons or lists
-* #2: The horizontal bottom (external) toolbar is used as a status bar replacement
-* #3: The vertical right (external) toolbar is used as a configuration panel
-* #4: The vertical right (internal) toolbar is used to show the MINIMAP
-* #5: The horizontal bottom (internal) toolbar is used as a results panel
-* #6: Pop-up used to show the combobox drop-down list
-* #7..10: Pop-up toolbars for general use
+* #0: The horizontal TOP TOOLBAR is used to show buttons and tabs
+* #1: The vertical left toolbar is used to show buttons or LISTS
+* #2: The horizontal bottom (external) toolbar is used as a replacement for the STATUS BAR
+* #3: The vertical right (external) toolbar is used as a CONFIGURATION panel
+* #4: The vertical right (internal) toolbar is used to show the MINIMAP (vertical scroll bar replacement)
+* #5: The horizontal bottom (middle) toolbar is used as a RESULTS panel
+* #6: The horizontal bottom (internal) toolbar is used as a replacement for the horizontal scroll bar
+* #7: Pop-up used to show the combobox drop-down list
+* #8..10: Pop-up toolbars for general use
 
 ![Toolbars](https://github.com/gabdub/ta-tweaks/wiki/img/tatb.png "Toolbars")
 
@@ -20,11 +21,11 @@ Tatoolbar allows to gray and check menu items:
 ![Menu changes](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/ttbmenu.png "Menu changes")
 
 
-The _toolbar_ object adds the following functions to **textadept** (_current version: 1.0.33 - Jan 12 2019_):
+The _toolbar_ object adds the following functions to **textadept** (_current version: 1.1.7 - Jul 8 2020_):
 
 __toolbars__
 
-* toolbar._new(barsize,buttonsize,imgsize,toolbar-num(int) or isvertical(bool),[imgpath])_ creates an empty toolbar with square buttons (_toolbar-num_ = 0/false:top, 1/true:vertical, 2:status-bar, 3:config-panel)
+* toolbar._new(barsize,buttonsize,imgsize,toolbar-num(int) or isvertical(bool),[imgpath],[borderw])_ creates an empty toolbar with square buttons (_toolbar-num_ = 0/false:top, 1/true:vertical, 2:status-bar, 3:config-panel); borderw= optional border width
 * toolbar._adjust(bwidth,bheight,xmargin,ymargin,xoff,yoff)_ allows to fine tune some parameters
 * toolbar._show(show,[newsize])_ shows/hides the current edited toolbar; newsize= change toolbar width/height
 
@@ -135,6 +136,14 @@ The _minimap_ object adds the following functions:
 * minimap._getclickline()_ returns the last clicked line number
 * minimap._scrollpos(linesscreen, firstvisible, color)_ set scroll bar position and size
 
+__tbh_scroll__
+
+The _tbh_scroll_ object adds the following functions:
+
+* tbh_scroll._setmaxcol(maxcol)_ set the horizontal scroll bar maximum column
+* tbh_scroll._getclickcol()_ returns the last clicked column number
+* tbh_scroll._scrollpos(colsscreen, firstvisible, color)_ set scroll bar position and size
+
 __constants__
 
 see [constants.lua](https://github.com/gabdub/ta-tweaks/tree/master/modules/toolbar/constants.lua)
@@ -154,10 +163,9 @@ __How to install:__
 * Copy __init.lua__ and __toolbar_config__ into __~/.textadept/__
 * Copy __lexers__, __modules__, __themes__ and __toolbar__ folders into __~/.textadept/__
 
-_Note_: I try to keep textadept.c and Makefile up to date (the target TA version is set in: __#define TA_VERSION__)
+_Note_: I try to keep textadept.c and Makefile files up to date (the target TA version is set in: __#define TA_VERSION__)
 so you can just overwrite them when compiling. If you want to compile a different version, you can edit the current Textadept/src/textadept.c file
-and add the lines shown in src/textadept.c that contains the text "USE_TA_TOOLBAR" (and optionaly
-the lines that contains "UNUSED()" to supress some warnings when compiling on Win32) and add some lines to
+and add the lines shown in src/textadept.c that contains the text "USE_TA_TOOLBAR" and add some lines to
 Makefile to compile ta_toolbar.c and ta_filediff.c.
 
 

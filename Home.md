@@ -24,13 +24,14 @@ This code adds toolbars to textadept, allows to gray and check menu items and ad
 compare files and strings (__compiling is required__):
 
 Each toolbar can be used as you wish but the default implementation is as follows:
-* #0: The horizontal top toolbar is used to show buttons and tabs
-* #1: The vertical left toolbar is used to show buttons or lists
-* #2: The horizontal bottom toolbar is used as a status bar replacement
-* #3: The vertical right (external) toolbar is used as a configuration panel
-* #4: The vertical right (internal) toolbar is used to show the MINIMAP
-* #5: Combobox drop down list (pop-up)
-* #6: Pop-up toolbar
+* #0: The horizontal TOP TOOLBAR is used to show buttons and tabs
+* #1: The vertical left toolbar is used to show buttons or LISTS
+* #2: The horizontal bottom (external) toolbar is used as a replacement for the STATUS BAR
+* #3: The vertical right (external) toolbar is used as a CONFIGURATION panel
+* #4: The vertical right (internal) toolbar is used to show the MINIMAP (vertical scroll bar replacement)
+* #5: The horizontal bottom (middle) toolbar is used as a RESULTS panel
+* #6: The horizontal bottom (internal) toolbar is used as a replacement for the horizontal scroll bar
+* #7: Pop-up used to show the combobox drop-down list
 
 ![4 toolbars in action](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/tab-win12.png "4 toolbars in action")
 

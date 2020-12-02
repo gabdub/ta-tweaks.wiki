@@ -1,3 +1,30 @@
+__Features:__
+
+* Allow to group files in projects
+* Use a simple text format. See [proj_data.lua](https://github.com/gabdub/ta-tweaks/tree/master/modules/project/proj_data.lua)
+* The project can be shown using a buffer or a toolbar panel (__requieres compiling__ and set _USE_LISTS_PANEL= true_)
+  * In buffer mode: One view is used to show the project files as a vertical list (read only)
+  * In panel mode:  The project files are shown in a vertical panel
+* Double click opens the file
+* The current file is hilited in the tree
+* Main and context submenus
+* F4 enter/exit project edit mode
+* Search in project files results can be shown using a buffer or a toolbar panel (__requieres compiling__ and set USE_RESULTS_PANEL= true_)
+  * In buffer mode: the results are shown in another view with hilite (read only)
+  * In panel mode:  the results are shown in an horizontal panel
+* Recent project list
+* Menus to create new projects and add files to the project (the current file, all open files or all files from a directory)
+* CTAG file search (add a text file to the project and mark it as a CTAG file) (use the RUN command to update the file)
+* RUN commands from the project (add a command to the project an run it with a double click or enter)
+* RUN command parameter __%{projfiles}__ is replaced with a temporary filename that includes the list of all project files
+* RUN command parameter __%{projfiles.ext1.ext2...}__ only project files with the given extensions are included
+* Select more than one file or command to open/run several at once (only in buffer mode)
+* Edit menu: Trim trailing spaces
+* SVN and GIT: multiple repositories per project
+* SVN and GIT: compare file to HEAD
+* SVN and GIT: get basic file info ("svn info" / "git show")
+
+
 this module adds the following bindings:
 
 * __F4__: _(in project view)_ Toggle project file mode (edit / select)
@@ -18,28 +45,6 @@ this module adds the following bindings:
 * __ESC__: Close search view, then, moves between project and files view
 * __CONTROL+PgUp__: Previous buffer
 * __CONTROL+PgDn__: Next buffer
-
-__Features:__
-
-* Allow to group files in projects
-* Use a simple text format. See [proj_data.lua](https://github.com/gabdub/ta-tweaks/tree/master/modules/project/proj_data.lua)
-* One view is used to show the project files as a vertical list (read only)
-* Double click opens the file
-* The current file is hilited
-* Main and context submenu
-* F4 enter/exit the edit mode
-* Search in project files (the results are shown in another view with hilite)
-* Recent project list
-* Menues to create new projects and add files to the project (the current file, all open files or all files from a directory)
-* CTAG file search (add a text file to the project and mark it as a CTAG file) (use the RUN command to update the file)
-* RUN commands from the project (add a command to the project an run it with a double click or enter)
-* RUN command parameter __%{projfiles}__ is replaced with a temporary filename that includes the list of all project files
-* RUN command parameter __%{projfiles.ext1.ext2...}__ only project files with the given extensions are included
-* Select more than one file or command to open/run several at once
-* Edit menu: Trim trailing spaces
-* SVN and GIT: multiple repositories per project
-* SVN and GIT: compare file to HEAD
-* SVN and GIT: get basic file info ("svn info" / "git show")
 
 __Usage:__
 
