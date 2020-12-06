@@ -50,7 +50,7 @@ The module adds the following bindings:
 __Usage:__
 
 Unfortunately, this module depends on several other modules (such as _util_ and _actions_) and the object _plugs_ (which manage code options).
-The easiest way to use it is to install all the provided modules and comment or remove the unwanted parts until something broke 😉.
+The easiest way to use it is to install all the modules provided and comment or remove the unwanted parts until something breaks 😉.
 
 At the beginning of the provided [init.lua](https://github.com/gabdub/ta-tweaks/tree/master/init.lua) file, the following code activates "panel mode" when the _toolbar_ object is found (__textadept__ was __compiled__ with _USE_TA_TOOLBAR_ defined) and activates "buffer mode" when __textadept__ was not recompiled:
 
