@@ -64,7 +64,7 @@ dropbutton: show a drop down button. xoff/yoff= move the text relative to the de
 * toolbar._settext(button-name,text,[tooltip],[onlyinthistoolbar])_ changes a text button's text (and tooltip)
 * toolbar._textfont(fontsize,fontyoffset,NORMcol,GRAYcol)_ changes the default text buttons font size and colors in the current edited toolbar
 * toolbar._anchor(name,xright,anchor_end)_ anchor an item to the right of the group. xright= distance from item.xleft to toolbar.xright / 0 = left aligned. anchor_end: anchor item.xright (expand)
-* toolbar._setresize(name,h_resize,min-width)_ the button resize the toolbar
+* toolbar._setresize(name,h_resize,min-width)_ set the name of the button that resizes the toolbar
 
 __tabs__
 
@@ -90,10 +90,10 @@ __get__
 __popup__
 
 * toolbar._popup(ntoolbar, show, x, y, width, height)_ shows/hides a popup toolbar in x,y position (default 100,100)
-  using a fixed size or adjusted to the controls inside (width=0, height=0) (ntoolbar=4)
+  using a fixed size or adjusted to the controls inside (width=0, height=0) (ntoolbar=7..10)
 * toolbar._popup(ntoolbar, show, button-name, button-corner, width, height)_ shows/hides a popup toolbar relative to
   _button-name_ position (_button-corner_=xpos+ypos*8, xpos:0..4=left-right, ypos:0..4=top-bottom) using a
-  fixed size or adjusted to the controls inside (width=0, height=0) (ntoolbar=4)
+  fixed size or adjusted to the controls inside (width=0, height=0) (ntoolbar=7..10)
 
 __menuitem__
 
@@ -153,7 +153,7 @@ see [constants.lua](https://github.com/gabdub/ta-tweaks/tree/master/modules/tool
 
 __How to install:__
 
-* Consult the Textadept documentation on how to compile it: https://foicica.com/textadept/manual.html#Compiling
+* Consult the Textadept documentation on how to compile it: https://orbitalquark.github.io/textadept/manual.html#compiling
 * Make sure that all the required packages are installed, all the dependencies are satisfied (__make deps__) and that TA compiles without errors (__make__)
 * Rename Textadept __executable__, /src/__textadept.c__ and /src/__Makefile__ to backup them
 * Copy tatoolbar/src content (*.c, *.h, and Makefile) into Textadept/src folder
