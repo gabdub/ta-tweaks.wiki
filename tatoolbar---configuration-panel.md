@@ -4,6 +4,8 @@ The configuration panel allows you to configure options in groups organized in t
 
 ![config panel 2](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/tab-win14.png "config panel 2")
 
+![font config panel](https://github.com/gabdub/ta-tweaks/wiki/img/font_config.png "font config panel")
+
 The configuration settings are kept in __~/.textadept/toolbar_config__.
 
 You can add more panels and choose which options to save (comments are added automatically). For example:
