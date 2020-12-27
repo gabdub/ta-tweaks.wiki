@@ -21,7 +21,7 @@ Tatoolbar allows to gray and check menu items:
 ![Menu changes](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/ttbmenu.png "Menu changes")
 
 
-The _toolbar_ object adds the following functions to **textadept** (_current version: 1.1.7 - Jul 8 2020_):
+The _toolbar_ object adds the following functions to **textadept** (_current version: 1.1.11 - Dec 24 2020_):
 
 __toolbars__
 
@@ -35,9 +35,9 @@ __groups__
 * toolbar._addgroup(xcontrol,ycontrol,width,height,[hidden])_ adds a buttons group to the current edited toolbar
   (x/y control: 0=allow groups before and after  1=no groups at the left/top  2=no groups at the right/bottom  3=exclusive row/col
   +4=expand  +8=use items size  +16=vert-scroll  +32=show-vscroll)
-* toolbar._addtabs(xmargin,xsep,withclose,mod-show,fontsz,fontyoffset,[tab-dragging],[xcontrol],[height])_ shows tabs in the current edited toolbar
+* toolbar._addtabs(xmargin,xsep,withclose,mod-show,fontsz,fontyoffset,[tab-dragging],[xcontrol],[height],[font-num])_ shows tabs in the current edited toolbar
   (tabs use their own group. xcontrol: 0=allow groups before and after  1=no groups at the left  2=no groups at the right
-  3=exclusive row  +4=expand  +8:use items size for width)
+  3=exclusive row  +4=expand  +8:use items size for width) _font-num_= font family number
 * toolbar._showgroup(show)_ shows/hides the current selected group
 
 __buttons__
@@ -62,7 +62,7 @@ dropbutton: show a drop down button. xoff/yoff= move the text relative to the de
 * toolbar._setbackcolor("CPICKER",color)_ selects a color in the color picker control
 * toolbar._settooltip(button-name,tooltip,[onlyinthistoolbar])_ changes a button's tooltip
 * toolbar._settext(button-name,text,[tooltip],[onlyinthistoolbar])_ changes a text button's text (and tooltip)
-* toolbar._textfont(fontsize,fontyoffset,NORMcol,GRAYcol)_ changes the default text buttons font size and colors in the current edited toolbar
+* toolbar._textfont(fontsize,fontyoffset,NORMcol,GRAYcol,font-num)_ changes the default text buttons font size and colors in the current edited toolbar group. _font-num_= font family number
 * toolbar._anchor(name,xright,anchor_end)_ anchor an item to the right of the group. xright= distance from item.xleft to toolbar.xright / 0 = left aligned. anchor_end: anchor item.xright (expand)
 * toolbar._setresize(name,h_resize,min-width)_ set the name of the button that resizes the toolbar
 
@@ -83,7 +83,8 @@ __get__
 
 * toolbar._getpickcolor()_ returns the selected color in the color picker control (integer in 0xRRGGBB format)
 * toolbar._getversion([opt])_ return a string according to opt= 0:ta-toolbar version: "1.0.13 (Nov 13 2018)",
-  1: compilation date :"Nov 13 2018", 2:target TA version:"10.2", 3:GTK version: "2.24.32".
+  1: compilation date :"Nov 13 2018", 2:target TA version:"10.2", 3:GTK version: "2.24.32",
+  4:number of font families, 100: "" (default font), 101..100+tonumber(toolbar.getversion(4)): font family names
 * toolbar._getflags(name)_ returns an integer with the flags for the current "TOOLBAR", "GROUP" or button-name (see toolbar.TTBF.xxx)
 * toolbar._getsize(tbnum)_ return the toolbar height (horizontal tb) or width (vertical tb)
 
