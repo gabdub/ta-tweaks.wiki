@@ -12,7 +12,7 @@ You can add more panels and choose which options to save (comments are added aut
 ```
 ;===[ Toolbar ]===
 ;THEME
-tbtheme:1
+cbo.theme:bar-sm-light
 ;TABS
 ;Tabs position
 tbtabs:2
@@ -23,11 +23,12 @@ tbtab2clickclose:2
 ;STATUS BAR
 tbshowstatbar:true
 ;VERTICAL BAR
-tbvertbar:1
+tblist_hideprj:true
 ;MINI MAP
 tbshowminimap:true
 tbhidemmapcfg:true
 tbreplvscroll:true
+tbreplhscroll:false
 ;===[ Color ]===
 ;Editor
 color.text_fore:0x101000
@@ -44,6 +45,19 @@ ctypeorder:1
 ;Format
 ctypeformat:1
 ;IMPORT
+;===[ Fonts ]===
+;Editor
+cbo.fontsize_editor:default size
+font.editor:(default)
+;Toolbars
+cbo.fontsize_toolbars:default size
+font.toolbars:(default)
+;Tabs
+cbo.fontsize_tabs:default size
+font.tabs:(default)
+;Status bar
+cbo.fontsize_status:default size
+font.status:(default)
 ;===========
 LEXER:INDENT
 lua:s2
