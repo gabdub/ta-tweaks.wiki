@@ -159,7 +159,7 @@ __EVENTS__
   * ntoolbar= toolbar number
   * ngroup= group number
 
-* __toolbar_Rclicked__ (buttonname, ntoolbar, ngroup) return 1 to open "toolbar_context_menu"
+* __toolbar_Rclicked__ (buttonname, ntoolbar, ngroup) return 1 to open "__toolbar_context_menu__".
   _Right mouse click over button/group/toolbar_
   * buttonname: button name / "TOOLBAR" / "GROUP"
   * ntoolbar= toolbar number
@@ -177,7 +177,7 @@ __EVENTS__
   * ntoolbar= toolbar number
   * ngroup= tab group number
 
-* __toolbar_tabRclicked__ (ntab, ntoolbar, ntabgroup) return 1 to open "tab_context_menu"
+* __toolbar_tabRclicked__ (ntab, ntoolbar, ntabgroup) return 1 to open "__tab_context_menu__".
   _Right mouse click over a tab_
   * ntab= tab number
   * ntoolbar= toolbar number
@@ -193,7 +193,7 @@ __EVENTS__
   _Close pop-up toolbar_
   * npop= pop-up toolbar number (toolbar.FIRST_POPUP .. toolbar.NTOOLBARS)
 
-* __popup_key__ (npop, keycode) return 1 to ignore default key action
+* __popup_key__ (npop, keycode) return 1 to ignore default key action.
   _Key pressed in pop-up_
   * npop= pop-up toolbar number (toolbar.FIRST_POPUP .. toolbar.NTOOLBARS)
   * keycode= toolbar.KEY.keyname (keycode == toolbar.KEY.ESCAPE default action= fire "popup_close" event)
