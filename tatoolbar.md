@@ -145,6 +145,8 @@ The _tbh_scroll_ object adds the following functions:
 * tbh_scroll._getclickcol()_ returns the last clicked column number
 * tbh_scroll._scrollpos(colsscreen, firstvisible, color)_ set scroll bar position and size
 
+
+
 __EVENTS__
 
 * __toolbar_clicked__ (buttonname, ntoolbar, ngroup)
@@ -206,6 +208,7 @@ __EVENTS__
 * __tbh_scroll__ (dir)
   _Mouse wheel over horizontal scroll bar_
   dir= +1 /-1 (scroll direction)
+
 
 
 __constants__
