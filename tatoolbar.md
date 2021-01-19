@@ -145,73 +145,68 @@ The _tbh_scroll_ object adds the following functions:
 * tbh_scroll._getclickcol()_ returns the last clicked column number
 * tbh_scroll._scrollpos(colsscreen, firstvisible, color)_ set scroll bar position and size
 
-
-
 __EVENTS__
 
 * __toolbar_clicked__ (buttonname, ntoolbar, ngroup)
   _Left mouse click over button/group/toolbar_
-  buttonname: button name / "TOOLBAR" / "GROUP"
-  ntoolbar= toolbar number
-  ngroup= group number
+  * buttonname: button name / "TOOLBAR" / "GROUP"
+  * ntoolbar= toolbar number
+  * ngroup= group number
 
 * __toolbar_2clicked__ (buttonname, ntoolbar, ngroup)
   _Left mouse double click over button/group/toolbar_
-  buttonname: button name / "TOOLBAR" / "GROUP"
-  ntoolbar= toolbar number
-  ngroup= group number
+  * buttonname: button name / "TOOLBAR" / "GROUP"
+  * ntoolbar= toolbar number
+  * ngroup= group number
 
 * __toolbar_Rclicked__ (buttonname, ntoolbar, ngroup) return 1 to open "toolbar_context_menu"
   _Right mouse click over button/group/toolbar_
-  buttonname: button name / "TOOLBAR" / "GROUP"
-  ntoolbar= toolbar number
-  ngroup= group number
+  * buttonname: button name / "TOOLBAR" / "GROUP"
+  * ntoolbar= toolbar number
+  * ngroup= group number
 
 * __toolbar_tabclicked__ (ntab, ntoolbar, ntabgroup)
   _Left mouse click over a tab_
-  ntab= tab number
-  ntoolbar= toolbar number
-  ngroup= tab group number
+  * ntab= tab number
+  * ntoolbar= toolbar number
+  * ngroup= tab group number
 
 * __toolbar_tab2clicked__ (ntab, ntoolbar, ntabgroup)
   _Left mouse double click over a tab_
-  ntab= tab number
-  ntoolbar= toolbar number
-  ngroup= tab group number
+  * ntab= tab number
+  * ntoolbar= toolbar number
+  * ngroup= tab group number
 
 * __toolbar_tabRclicked__ (ntab, ntoolbar, ntabgroup) return 1 to open "tab_context_menu"
   _Right mouse click over a tab_
-  ntab= tab number
-  ntoolbar= toolbar number
-  ngroup= tab group number
+  * ntab= tab number
+  * ntoolbar= toolbar number
+  * ngroup= tab group number
 
 * __toolbar_tabclose__ (ntab, ntoolbar, ntabgroup)
   _Tab close button click_
-  ntab= tab number
-  ntoolbar= toolbar number
-  ngroup= tab group number
+  * ntab= tab number
+  * ntoolbar= toolbar number
+  * ngroup= tab group number
 
-  * __popup_close__ (npop)
+* __popup_close__ (npop)
   _Close pop-up toolbar_
- npop= pop-up toolbar number (toolbar.FIRST_POPUP .. toolbar.NTOOLBARS)
+  * npop= pop-up toolbar number (toolbar.FIRST_POPUP .. toolbar.NTOOLBARS)
 
 * __popup_key__ (npop, keycode) return 1 to ignore default key action
   _Key pressed in pop-up_
- npop= pop-up toolbar number (toolbar.FIRST_POPUP .. toolbar.NTOOLBARS)
- keycode= toolbar.KEY.keyname
- (keycode == toolbar.KEY.ESCAPE) ESCAPE default action= fire "popup_close" event
+  * npop= pop-up toolbar number (toolbar.FIRST_POPUP .. toolbar.NTOOLBARS)
+  * keycode= toolbar.KEY.keyname (keycode == toolbar.KEY.ESCAPE default action= fire "popup_close" event)
 
 * __minimap_scroll__ (dir)
   _Mouse wheel over minimap_
-  dir= +1 / -1 (scroll direction)
+  * dir= +1 / -1 (scroll direction)
 
 * __tbh_scroll__ (dir)
   _Mouse wheel over horizontal scroll bar_
-  dir= +1 /-1 (scroll direction)
+  * dir= +1 /-1 (scroll direction)
 
-
-
-__constants__
+__CONSTANTS__
 
 see [constants.lua](https://github.com/gabdub/ta-tweaks/tree/master/modules/toolbar/constants.lua)
 
