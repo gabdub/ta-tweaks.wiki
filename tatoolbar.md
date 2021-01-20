@@ -99,7 +99,7 @@ __popup__
 __menuitem__
 
 * toolbar._menustatus(menu_id, status)_ changes a menu item _status_: 0=enabled, 1=checked, 2=unchecked, 3=radio-checked, 4=radio-unchecked, +8=disabled, (+16=radio is group-first)
-* _NOTE_: menuitems are created using __ui.menu()__ and set using __ui.menubar__, __ui.context_menu__ and __ui.tab_context_menu__.
+* _NOTE_: menuitems are created using __ui.menu()__ and set using __ui.menubar__, __ui.context_menu__, __ui.tab_context_menu__ and __ui.toolbar_context_menu__.
   The same ID can be used in several menuitems at the same time. The first letter of a menuitem allows to sets
   it's type: TAB (__\t__) = check item, BACKSP (__\b__) = first radio item of a radio group, NEWLINE (__\n__) = radio item of the same radio group.
 
