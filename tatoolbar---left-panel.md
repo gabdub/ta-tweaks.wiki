@@ -29,11 +29,20 @@ Add __require('htmltoolbar')__ to init.lua to activate.
 
 ![LIST toolbar](https://github.com/gabdub/ta-tweaks/wiki/img/left_tb_3.png "LIST toolbar")
 
-This toolbar allows you to view and jump to the symbols defined in the current buffer.
-It requires the project module and an open project with a ctag file defined.
-It can be manually shown/hide from the View menu (_Shift+F10_) or from the configuration panel.
-Add __require('listtoolbar')__ to init.lua to activate.
+This toolbar allows you to install different types of lists.
+_Control+F6_ (or from the configuration panel): show/hide the left panel
+_F6_/_Shift+F6_: change to next/previous list
 
+Add __require('listtoolbar')__ to init.lua to activate and __require('listtoolbar.xxx')__ to add the desired lists:
+
+* __require('listtoolbar.recentprojlist')__ recent projects list
+
+* __require('listtoolbar.projlist')__ project list
+
+* __require('listtoolbar.ctaglist')__ ctag list: view and jump to the symbols defined in the current buffer.
+It requires the project module and an open project with a ctag file defined. _Alt+F6_: filter ctag list
+
+* __require('listtoolbar.filebrowser')__ basic file browser
 
 see also:
 * [tatoolbar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar)
