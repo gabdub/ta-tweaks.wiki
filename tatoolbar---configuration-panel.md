@@ -1,8 +1,8 @@
 The configuration panel allows you to configure options in groups organized in tabs. It's the easiest way to use __tatoolbar__.
 
-![config panel 1](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/tab-win13.png "config panel 1")
+![config panel 1](https://github.com/gabdub/ta-tweaks/wiki/img/tab-win13.png "config panel 1")
 
-![config panel 2](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/tab-win14.png "config panel 2")
+![config panel 2](https://github.com/gabdub/ta-tweaks/wiki/img/tab-win14.png "config panel 2")
 
 ![font config panel](https://github.com/gabdub/ta-tweaks/wiki/img/font_config.png "font config panel")
 
@@ -116,5 +116,6 @@ see also:
 * [status bar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---status-bar)
 * [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)
 * [left panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---left-panel)
+* [results panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---results-panel)
 
 see [toolbar code](https://github.com/gabdub/ta-tweaks/tree/master/modules/toolbar)

@@ -49,6 +49,7 @@ see also:
 * [configuration panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---configuration-panel)
 * [status bar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---status-bar)
 * [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)
+* [results panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---results-panel)
 
 see code:
 * [htmltoolbar](https://github.com/gabdub/ta-tweaks/tree/master/modules/htmltoolbar)

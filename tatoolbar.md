@@ -1,5 +1,5 @@
 This code adds toolbars to textadept, allows to gray and check menu items and adds functions to
-compare files and strings (__COMPILING is required__):
+compare files and strings (__COMPILING is required__ / download from [releases](https://github.com/gabdub/ta-tweaks/releases)):
 
 Each toolbar can be used in many different ways. The default implementation is as follows:
 * #0: The horizontal TOP TOOLBAR is used to show buttons and tabs
@@ -9,19 +9,22 @@ Each toolbar can be used in many different ways. The default implementation is a
 * #4: The vertical right (internal) toolbar is used to show the MINIMAP (vertical scroll bar replacement)
 * #5: The horizontal bottom (middle) toolbar is used as a RESULTS panel
 * #6: The horizontal bottom (internal) toolbar is used as a replacement for the horizontal scroll bar
-* #7: Pop-up used to show the combobox drop-down list
-* #8..10: Pop-up toolbars for general use
+* #7: Pop-up used to show combobox drop-down lists
+* #8: Pop-up used to show dialog boxes
+* #9..10: Pop-up toolbars for general use
+
+Only toolbars #0 (top), #2 (status) and #6 (h-scroll) use a horizontal layout to place buttons. The others use a vertical one.
 
 ![Toolbars](https://github.com/gabdub/ta-tweaks/wiki/img/tatb.png "Toolbars")
 
-![4 toolbars in action](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/tab-win12.png "4 toolbars in action")
+![4 toolbars in action](https://github.com/gabdub/ta-tweaks/wiki/img/tab-win12.png "4 toolbars in action")
 
 Tatoolbar allows to gray and check menu items:
 
-![Menu changes](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/ttbmenu.png "Menu changes")
+![Menu changes](https://github.com/gabdub/ta-tweaks/wiki/img/ttbmenu.png "Menu changes")
 
 
-The _toolbar_ object adds the following functions to **textadept** (_current version: 1.1.11 - Dec 24 2020_):
+The _toolbar_ object adds the following functions to **textadept** (_current version: 1.1.18 - Apr 30 2021_):
 
 __toolbars__
 
@@ -65,6 +68,7 @@ dropbutton: show a drop down button. xoff/yoff= move the text relative to the de
 * toolbar._textfont(fontsize,fontyoffset,NORMcol,GRAYcol,font-num)_ changes the default text buttons font size and colors in the current edited toolbar group. _font-num_= font family number
 * toolbar._anchor(name,xright,anchor_end)_ anchor an item to the right of the group. xright= distance from item.xleft to toolbar.xright / 0 = left aligned. anchor_end: anchor item.xright (expand)
 * toolbar._setresize(name,h_resize,min-width)_ set the name of the button that resizes the toolbar
+* toolbar._setmovepopup(name,t_move)_ set the name of the button that move the popup (dialog caption)
 
 __tabs__
 
@@ -82,19 +86,24 @@ __tabs__
 __get__
 
 * toolbar._getpickcolor()_ returns the selected color in the color picker control (integer in 0xRRGGBB format)
-* toolbar._getversion([opt])_ return a string according to opt= 0:ta-toolbar version: "1.0.13 (Nov 13 2018)",
-  1: compilation date :"Nov 13 2018", 2:target TA version:"10.2", 3:GTK version: "2.24.32",
-  4:number of font families, 100: "" (default font), 101..100+tonumber(toolbar.getversion(4)): font family names
+* toolbar._getversion([opt])_ return a string according to opt= 0:ta-toolbar version: "1.1.8 (Dec 14 2020)",
+  1: compilation date :"Dec 14 2020", 2:target TA version:"11.0", 3:GTK version: "2.24.32",
+  4:number of font families, 100: "" (default font), 101..100+tonumber(toolbar.getversion(4)): font family names,
+  5:get pop up last position "x,y"
 * toolbar._getflags(name)_ returns an integer with the flags for the current "TOOLBAR", "GROUP" or button-name (see toolbar.TTBF.xxx)
 * toolbar._getsize(tbnum)_ return the toolbar height (horizontal tb) or width (vertical tb)
 
 __popup__
 
-* toolbar._popup(ntoolbar, show, x, y, width, height)_ shows/hides a popup toolbar in x,y position (default 100,100)
+* toolbar._popup(ntoolbar, show, x, y, width, height, title)_ shows/hides a popup toolbar in x,y position (default 100,100)
   using a fixed size or adjusted to the controls inside (width=0, height=0) (ntoolbar=7..10)
-* toolbar._popup(ntoolbar, show, button-name, button-corner, width, height)_ shows/hides a popup toolbar relative to
+* toolbar._popup(ntoolbar, show, button-name, button-corner, width, height, title)_ shows/hides a popup toolbar relative to
   _button-name_ position (_button-corner_=xpos+ypos*8, xpos:0..4=left-right, ypos:0..4=top-bottom) using a
-  fixed size or adjusted to the controls inside (width=0, height=0) (ntoolbar=7..10)
+  fixed size or adjusted to the controls inside (width=0, height=0) (ntoolbar=7..10).
+  _button-name_ can be a tab-number: "T?_TAB#tab-number" ?=toolbar-number (since version: 1.1.13).
+  _show_: 0/false= hide popup, 1/true=show popup WITHOUT dialog borders, 2=show popup WITH native dialog borders (since version: 1.1.15),
+   +4=keep on when the focus is lost (since version: 1.1.17)
+  _title_: dialog title when _show_ = 2 (since version: 1.1.15)
 
 __menuitem__
 
@@ -147,56 +156,70 @@ The _tbh_scroll_ object adds the following functions:
 
 __EVENTS__
 
-* __toolbar_clicked__ (buttonname, ntoolbar, ngroup)
+* __toolbar_clicked__ (buttonname, ntoolbar, ngroup, keyflags)
   _Left mouse click over button/group/toolbar_
   * buttonname: button name / "TOOLBAR" / "GROUP"
+  * since version 1.1.15, when a popup with native dialog borders stops moving, a click event is generated with buttonname = "popup-caption-endmove"
   * ntoolbar= toolbar number
   * ngroup= group number
+  * keyflags= toolbar.KEYFLAGS...= SHIFT,CONTROL,ETC (since version: 1.1.14)
 
-* __toolbar_2clicked__ (buttonname, ntoolbar, ngroup)
+* __toolbar_2clicked__ (buttonname, ntoolbar, ngroup, keyflags)
   _Left mouse double click over button/group/toolbar_
   * buttonname: button name / "TOOLBAR" / "GROUP"
   * ntoolbar= toolbar number
   * ngroup= group number
+  * keyflags= toolbar.KEYFLAGS...= SHIFT,CONTROL,ETC (since version: 1.1.14)
 
-* __toolbar_Rclicked__ (buttonname, ntoolbar, ngroup) return 1 to open "__toolbar_context_menu__".
+* __toolbar_Rclicked__ (buttonname, ntoolbar, ngroup, keyflags) return 1 to open "__toolbar_context_menu__".
   _Right mouse click over button/group/toolbar_
   * buttonname: button name / "TOOLBAR" / "GROUP"
   * ntoolbar= toolbar number
   * ngroup= group number
+  * keyflags= toolbar.KEYFLAGS...= SHIFT,CONTROL,ETC (since version: 1.1.14)
 
-* __toolbar_tabclicked__ (ntab, ntoolbar, ntabgroup)
+* __toolbar_tabclicked__ (ntab, ntoolbar, ntabgroup, keyflags)
   _Left mouse click over a tab_
   * ntab= tab number
   * ntoolbar= toolbar number
   * ngroup= tab group number
+  * keyflags= toolbar.KEYFLAGS...= SHIFT,CONTROL,ETC (since version: 1.1.14)
 
-* __toolbar_tab2clicked__ (ntab, ntoolbar, ntabgroup)
+* __toolbar_tab2clicked__ (ntab, ntoolbar, ntabgroup, keyflags)
   _Left mouse double click over a tab_
   * ntab= tab number
   * ntoolbar= toolbar number
   * ngroup= tab group number
+  * keyflags= toolbar.KEYFLAGS...= SHIFT,CONTROL,ETC (since version: 1.1.14)
 
-* __toolbar_tabRclicked__ (ntab, ntoolbar, ntabgroup) return 1 to open "__tab_context_menu__".
+* __toolbar_tabRclicked__ (ntab, ntoolbar, ntabgroup, keyflags) return 1 to open "__tab_context_menu__".
   _Right mouse click over a tab_
   * ntab= tab number
   * ntoolbar= toolbar number
   * ngroup= tab group number
+  * keyflags= toolbar.KEYFLAGS...= SHIFT,CONTROL,ETC (since version: 1.1.14)
 
-* __toolbar_tabclose__ (ntab, ntoolbar, ntabgroup)
+* __toolbar_tabclose__ (ntab, ntoolbar, ntabgroup, keyflags)
   _Tab close button click_
   * ntab= tab number
   * ntoolbar= toolbar number
   * ngroup= tab group number
+  * keyflags= toolbar.KEYFLAGS...= SHIFT,CONTROL,ETC (since version: 1.1.14)
 
 * __popup_close__ (npop)
   _Close pop-up toolbar_
   * npop= pop-up toolbar number (toolbar.FIRST_POPUP .. toolbar.NTOOLBARS)
 
-* __popup_key__ (npop, keycode) return 1 to ignore default key action.
+* __popup_key__ (npop, keycode, keyflags) return 1 to ignore default key action.
   _Key pressed in pop-up_
   * npop= pop-up toolbar number (toolbar.FIRST_POPUP .. toolbar.NTOOLBARS)
   * keycode= toolbar.KEY.keyname (keycode == toolbar.KEY.ESCAPE default action= fire "popup_close" event)
+  * keyflags= toolbar.KEYFLAGS...= SHIFT,CONTROL,ETC (since version: 1.1.14)
+
+* __popup_focus__ (npop, focused)
+  _Pop-up focus changed. Emited only for popups shown with 'show' param +4 (since version: 1.1.17)_
+  * npop= pop-up toolbar number (toolbar.FIRST_POPUP .. toolbar.NTOOLBARS)
+  * focused= 0 (focus lost), 1 (focus gained)
 
 * __minimap_scroll__ (dir)
   _Mouse wheel over minimap_
@@ -215,18 +238,21 @@ see [constants.lua](https://github.com/gabdub/ta-tweaks/tree/master/modules/tool
 
 __How to install:__
 
-* Consult the Textadept documentation on how to compile it: https://orbitalquark.github.io/textadept/manual.html#compiling
-* Make sure that all the required packages are installed, all the dependencies are satisfied (__make deps__) and that TA compiles without errors (__make__)
-* Rename Textadept __executable__, /src/__textadept.c__ and /src/__Makefile__ to backup them
-* Copy tatoolbar/src content (*.c, *.h, and Makefile) into Textadept/src folder
-* Go to Textadept/src folder and run __touch *.c__ to force recompiling all the C files
-* Compile TA again (__make__)
+* __Tatoolbar__ can be compiled or downloaded from [releases](https://github.com/gabdub/ta-tweaks/releases)
+* To compile it yourself:
+ * Consult the Textadept documentation on how to compile: https://orbitalquark.github.io/textadept/manual.html#compiling
+ * Make sure that all the required packages are installed, all the dependencies are satisfied (__make deps__) and that TA compiles without errors (__make__)
+ * Rename Textadept __executable__, /src/__textadept.c__ and /src/__Makefile__ to backup them
+ * Copy tatoolbar/src content (*.c, *.h, and Makefile) into Textadept/src folder
+ * Go to Textadept/src folder and run __touch *.c__ to force recompiling all the C files
+ * Compile TA again (__make__)
+
 * Backup your __~/.textadept/init.lua__
-* Copy __init.lua__ and __toolbar_config__ into __~/.textadept/__
+* Copy __init.lua__ and __toolbar_config__ files into __~/.textadept/__
 * Copy __lexers__, __modules__, __themes__ and __toolbar__ folders into __~/.textadept/__
 
 _Note_: I try to keep textadept.c and Makefile files up to date (the target TA version is set in: __#define TA_VERSION__)
-so you can just overwrite them when compiling. If you want to compile a different version, you can edit the current Textadept/src/textadept.c file
+so you can just overwrite them before compiling. If you want to compile a different version, you can edit the current Textadept/src/textadept.c file
 and add the lines shown in src/textadept.c that contains the text "USE_TA_TOOLBAR" and add some lines to
 Makefile to compile ta_toolbar.c and ta_filediff.c.
 
@@ -346,15 +372,15 @@ __Some examples:__
 
 **Vertical toolbar**
 
-![vertical toolbar](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/vertical.png "Vertical toolbar")
+![vertical toolbar](https://github.com/gabdub/ta-tweaks/wiki/img/vertical.png "Vertical toolbar")
 
 **Horizontal toolbar**
 
-![horizontal toolbar](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/horizontal.png "Horizontal toolbar, other theme")
+![horizontal toolbar](https://github.com/gabdub/ta-tweaks/wiki/img/horizontal.png "Horizontal toolbar, other theme")
 
 **Dual row toolbar**
 
-![dual row toolbar](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/horizontalx2.png "Horizontal toolbar, two rows")
+![dual row toolbar](https://github.com/gabdub/ta-tweaks/wiki/img/horizontalx2.png "Horizontal toolbar, two rows")
 
 
 see also:
@@ -362,5 +388,6 @@ see also:
 * [status bar](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---status-bar)
 * [tabs & theming](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---tabs-&-theming)
 * [left panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---left-panel)
+* [results panel](https://github.com/gabdub/ta-tweaks/wiki/tatoolbar---results-panel)
 
 see [tatoolbar code](https://github.com/gabdub/ta-tweaks/tree/master/tatoolbar/src)

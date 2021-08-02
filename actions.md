@@ -94,7 +94,7 @@ local function tcv_text()
 end
 actions.add("toggle_viewcfgpanel", 'Sh_ow Config panel', toolbar.toggle_showconfig, "cf9", tcv_icon, tcv_status, tcv_text)
 ```
-![action in action](https://github.com/gabdub/ta-tweaks/blob/master/screencapt/action.png "Action in action")
+![action in action](https://github.com/gabdub/ta-tweaks/wiki/img/action.png "Action in action")
 
 __State update__
 
