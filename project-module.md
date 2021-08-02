@@ -82,6 +82,7 @@ This constants can be set manually to __false__ to force "buffer mode" in one or
 ![edit mode](https://github.com/gabdub/ta-tweaks/wiki/img/ta_proj_edit.png "Project in edit mode")
 
 **File chooser dialog**
+
 When **USE_FILE_CHOOSER = true**, some *quick open* dialogs are implemented using toolbar pop-ups.
 
 ![file chooser](https://github.com/gabdub/ta-tweaks/wiki/img/file_chooser.png "File chooser dialog")
