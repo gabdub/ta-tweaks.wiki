@@ -1,4 +1,4 @@
-(based on http://foicica.com/wiki/goto-nearest-occurrence) this module adds the following bindings:
+(based on : https://github.com/orbitalquark/textadept/wiki/GotoNearestOccurrence) this module adds the following bindings:
 
 * __F3__ goto nearest occurrence FORWARD
 * __CTRL+F3__: goto nearest occurrence BACKWARD
