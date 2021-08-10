@@ -50,7 +50,7 @@ actions.add("export_tohtml", 'Export to _HTML...', M.to_html)
 
 __name + menu/button text + command + accelerator__
 ```lua
-actions.add("dump_cmds", "Dump commands", function() actions.select_command(true) end, "cf5")
+actions.add("dump_cmds", "Dump commands", function() actions.select_command(true) end, "ctrl+f5")
 ```
 
 __name + menu/button text + command + fixed icon + enable-control__
@@ -72,7 +72,7 @@ end
 local function mrectog_text()
   return (actions.recording and "Stop macro recording" or "Start macro recording")
 end
-actions.add("toggle_macrorec", '_Start/stop macro recording', mrec_toggle, "cf7", mrectog_icon, nil, mrectog_text)
+actions.add("toggle_macrorec", '_Start/stop macro recording', mrec_toggle, "ctrl+f7", mrectog_icon, nil, mrectog_text)
 ```
 
 __name + menu text + command + accelerator + dynamic icon + CHECK-BOX + dynamic button text__
@@ -92,7 +92,7 @@ local function tcv_text()
   end
   return "Show configuration panel"
 end
-actions.add("toggle_viewcfgpanel", 'Sh_ow Config panel', toolbar.toggle_showconfig, "cf9", tcv_icon, tcv_status, tcv_text)
+actions.add("toggle_viewcfgpanel", 'Sh_ow Config panel', toolbar.toggle_showconfig, "ctrl+f9", tcv_icon, tcv_status, tcv_text)
 ```
 ![action in action](https://github.com/gabdub/ta-tweaks/wiki/img/action.png "Action in action")
 
