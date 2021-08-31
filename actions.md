@@ -130,7 +130,7 @@ __macro recording using actions__
 
 __Actions compatibility__
 
-This example shows how to change the [Export](https://foicica.com/wiki/export) module to be compatible with actions in an "optional" way.
+This example shows how to change the [Export](https://github.com/orbitalquark/textadept-export) module to be compatible with actions in an "optional" way.
 
 ```lua
 if actions then
