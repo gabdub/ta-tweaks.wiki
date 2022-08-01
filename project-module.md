@@ -91,19 +91,23 @@ The title of the dialogs can be drawn using native window decorations or not (us
 
 The dialog has the following key bindings:
 
-* __TAB/Shift+TAB__: change file chooser origin: Project (__Control+P__), User home (__Control+U__), TA home (__Control+T__), Current file folder (__Control+C__) or File Browser (__Control+F__)
+* __TAB/Shift+TAB__: change file chooser origin: Project (__Control+P__), User home (__Control+U__), TA home (__Control+T__), Current file folder (__Control+C__),
+Recent files (__Control+Shif+R__) or File Browser (__Control+F__)
 * __Control+O__: allows to change the *File browse* folder
 * __Control+R__: reload folder without directory recursion = **Click**
 * __Control+1__: reload folder with one-level recursion = **Shift+Click**
 * __Control+A__: reload folder with full recursion = **Control+Click** (can be very slow)
 
-The dialog can be opened in the desired folder using the "Tools + Quick open" menu or the following keys:
+The dialog can be opened in the desired folder using the "File" / "Tools + Quick open" menu or the following keys:
 
+* __Control+Alt+O__: open recent files  (*all recent files are shown*)
+* __Shift+Control+O__: open project files (*all project files are shown*)
 * __Control+U__: open User home folder = **~/.textadept** (*without directory recursion by default*)
 * __Shift+Control+Alt+P__: open Textadept home folder (*without directory recursion by default*)
 * __Shift+Control+Alt+O__: open current file folder (*without directory recursion by default*)
-* __Shift+Control+O__: open project files (*all project files are shown*)
+* __Shift+Alt+O__: open browse folder (*without directory recursion by default*)
 
+__Return__ or __double-click__ opens the selected file and closes the dialog. Add __Shift__ or __Control__ to keep the dialog open.
 
 **Project File Search**
 

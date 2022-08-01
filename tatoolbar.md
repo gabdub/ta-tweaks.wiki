@@ -24,7 +24,7 @@ Tatoolbar allows to gray and check menu items:
 ![Menu changes](https://github.com/gabdub/ta-tweaks/wiki/img/ttbmenu.png "Menu changes")
 
 
-The _toolbar_ object adds the following functions to **textadept** (_current version: 1.1.18 - Apr 30 2021_):
+The _toolbar_ object adds the following functions to **textadept** (_current version: 1.2.1 - Mar 21 2022_):
 
 __toolbars__
 
@@ -82,6 +82,7 @@ __tabs__
 * toolbar._tabwidth(num,W,minwidth,maxwidth)_ sets tab _num_ width option: W=0:use text width, >0:fix width, <0:porcent; 0 or minimum; 0 or maximum
 * toolbar._tabwidth(num,text)_ sets tab _num_ width using the given text
 * toolbar._gototab(pos)_ generates a click in tab _pos_: -1=prev, 1=next, 0=first, 2=last
+* toolbar._gettabpos(num)_ return tab _num_ position: 1.. (0:not found) (since 1.2.1)
 
 __get__
 
@@ -90,6 +91,7 @@ __get__
   1: compilation date :"Dec 14 2020", 2:target TA version:"11.0", 3:GTK version: "2.24.32",
   4:number of font families, 100: "" (default font), 101..100+tonumber(toolbar.getversion(4)): font family names,
   5:get pop up last position "x,y"
+  6:get "32/64 bits" mode (since 1.2.1)
 * toolbar._getflags(name)_ returns an integer with the flags for the current "TOOLBAR", "GROUP" or button-name (see toolbar.TTBF.xxx)
 * toolbar._getsize(tbnum)_ return the toolbar height (horizontal tb) or width (vertical tb)
 
@@ -206,6 +208,13 @@ __EVENTS__
   * ngroup= tab group number
   * keyflags= toolbar.KEYFLAGS...= SHIFT,CONTROL,ETC (since version: 1.1.14)
 
+* __toolbar_tabdragged__ (ntab, ntoolbar, ntabgroup, keyflags)
+  _The tab 'ntab' was dragged_ (since version: 1.2.1)
+  * ntab= tab number
+  * ntoolbar= toolbar number
+  * ngroup= tab group number
+  * keyflags= 0
+
 * __popup_close__ (npop)
   _Close pop-up toolbar_
   * npop= pop-up toolbar number (toolbar.FIRST_POPUP .. toolbar.NTOOLBARS)
@@ -239,11 +248,11 @@ see [constants.lua](https://github.com/gabdub/ta-tweaks/tree/master/modules/tool
 __How to install:__
 
 * __Tatoolbar__ can be compiled or downloaded from [releases](https://github.com/gabdub/ta-tweaks/releases)
-* To compile it yourself:
+* __Compiling:__
  * Consult the Textadept documentation on how to compile: https://orbitalquark.github.io/textadept/manual.html#compiling
  * Make sure that all the required packages are installed, all the dependencies are satisfied (__make deps__) and that TA compiles without errors (__make__)
- * Rename Textadept __executable__, /src/__textadept.c__ and /src/__Makefile__ to backup them
- * Copy tatoolbar/src content (*.c, *.h, and Makefile) into Textadept/src folder
+ * Rename Textadept __executable__ and /src/__textadept.c__ to backup them
+ * Copy tatoolbar/src content (*.c and *.h) into Textadept/src folder
  * Go to Textadept/src folder and run __touch *.c__ to force recompiling all the C files
  * Compile TA again (__make__)
 
@@ -251,10 +260,13 @@ __How to install:__
 * Copy __init.lua__ and __toolbar_config__ files into __~/.textadept/__
 * Copy __lexers__, __modules__, __themes__ and __toolbar__ folders into __~/.textadept/__
 
-_Note_: I try to keep textadept.c and Makefile files up to date (the target TA version is set in: __#define TA_VERSION__)
-so you can just overwrite them before compiling. If you want to compile a different version, you can edit the current Textadept/src/textadept.c file
-and add the lines shown in src/textadept.c that contains the text "USE_TA_TOOLBAR" and add some lines to
-Makefile to compile ta_toolbar.c and ta_filediff.c.
+_Notes_:
+
+* I try to keep textadept.c file up to date (the target TA version is set in: __#define TA_VERSION__)
+so you can just overwrite it before compiling. If you want to compile a different version, you can edit the current Textadept/src/textadept.c file
+and add the lines shown in src/textadept.c that contains the text "USE_TA_TOOLBAR".
+* Since version 1.2.1, __Makefile__ is no longer modified (textadept.c includes all other *.c files) and Tatoolbar is compatible with GTK3 and GTK2.
+Older versions (1.1.x) only support GTK2.
 
 
 __Optional steps:__
